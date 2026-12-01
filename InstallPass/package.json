@@ -1,0 +1,16 @@
+{
+  "name": "installpass",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --parallel --filter @installpass/api --filter @installpass/web dev",
+    "dev:api": "pnpm --filter @installpass/api dev",
+    "dev:web": "pnpm --filter @installpass/web dev",
+    "build": "pnpm --recursive build",
+    "typecheck": "pnpm --recursive typecheck",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down"
+  },
+  "devDependencies": {
+    "typescript": "latest"
+  }
+}

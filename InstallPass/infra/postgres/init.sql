@@ -1,0 +1,2 @@
+-- Local PostgreSQL initialization entry point.
+-- Application schema changes belong in versioned files under database/migrations.

@@ -1,0 +1,4 @@
+-- InstallPass initial schema placeholder.
+-- Define organization, user, customer, site, asset, installation, appointment,
+-- work_order, maintenance_record, support_request, and document tables here.
+-- Add tenant_id constraints and isolation tests before using tenant-owned data.

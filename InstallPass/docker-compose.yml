@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: installpass-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-installpass}
+      POSTGRES_USER: ${POSTGRES_USER:-installpass}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-installpass_dev}
+    ports:
+      - "5432:5432"
+    volumes:
+      - installpass_postgres_data:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/001-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-installpass} -d ${POSTGRES_DB:-installpass}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  installpass_postgres_data:
