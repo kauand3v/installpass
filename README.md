@@ -1,6 +1,6 @@
 # InstallPass
 
-### Field Service & Asset Lifecycle Management Platform
+### Universal Installation Passport & Infrastructure Intelligence Platform
 
 <p align="center">
   <img src="https://img.shields.io/badge/Status-Concept%20%2F%20Planning-orange?style=for-the-badge" alt="Project Status"/>
@@ -10,11 +10,11 @@
 </p>
 
 <p align="center">
-  <strong>Manage installations. Track assets. Coordinate field operations. Maintain customer relationships.</strong>
+  <strong>Every installation. One living passport.</strong>
 </p>
 
 <p align="center">
-  A multi-tenant SaaS platform designed to connect installations, equipment, field services, maintenance, scheduling, and customer relationships throughout the lifecycle of physical assets.
+  A multi-tenant SaaS platform that creates and maintains evidence-backed digital representations of physical systems, connecting their assets, relationships, configurations, dependencies, changes and operational history throughout their lifecycle.
 </p>
 
 ---
@@ -24,88 +24,107 @@
 - [Overview](#overview)
 - [The Problem](#the-problem)
 - [Vision and Mission](#vision-and-mission)
-- [Target Industries](#target-industries)
+- [The Installation Passport](#the-installation-passport)
+- [Five Core Pillars](#five-core-pillars)
+- [What Makes the Passport Different](#what-makes-the-passport-different)
+- [Passport Continuity](#passport-continuity)
+- [State Model](#state-model)
+- [Target Industries and Domain Profiles](#target-industries-and-domain-profiles)
 - [Product Structure](#product-structure)
 - [Core Modules](#core-modules)
 - [Key Features](#key-features)
-- [Digital Asset Passport](#digital-asset-passport)
+- [Universal Infrastructure Model](#universal-infrastructure-model)
 - [Spatial Visualization](#spatial-visualization)
-- [Scheduling and Field Operations](#scheduling-and-field-operations)
-- [Customer Relationship Management](#customer-relationship-management)
+- [Field Operations Connected to the Passport](#field-operations-connected-to-the-passport)
+- [Customer Relationship Context](#customer-relationship-context)
 - [System Architecture](#system-architecture)
 - [Architectural Principles](#architectural-principles)
 - [Data Model Overview](#data-model-overview)
 - [Multi-Tenant Architecture](#multi-tenant-architecture)
+- [User Roles and Permissions](#user-roles-and-permissions)
 - [Technology Strategy](#technology-strategy)
 - [Security and Data Protection](#security-and-data-protection)
 - [External Integrations](#external-integrations)
 - [Business Model](#business-model)
 - [Development Roadmap](#development-roadmap)
 - [MVP Scope](#mvp-scope)
+- [Product Intelligence Metrics](#product-intelligence-metrics)
+- [Primary Risks](#primary-risks)
 - [Development Principles](#development-principles)
 - [Project Status](#project-status)
-- [Future Possibilities](#future-possibilities)
-- [K3V Labs Ecosystem](#k3v-labs-ecosystem)
-- [Contributing](#contributing)
 - [License](#license)
 
 ---
 
 # Overview
 
-InstallPass is a proposed B2B SaaS platform for businesses that install, maintain, inspect, repair, and provide ongoing support for equipment and technical systems at customer locations.
+InstallPass is a proposed B2B SaaS platform built around a single fundamental concept: **every installed system receives a persistent digital passport** that connects its identity, components, evidence, state, dependencies and lifecycle history.
 
-The platform aims to centralize operational information traditionally scattered across spreadsheets, messaging applications, paper records, photographs, and disconnected management systems.
+The platform is not primarily a field service management tool, a CRM, or a maintenance scheduler. Those capabilities exist, but they are operational features connected to the passport — not the product's identity.
 
-InstallPass connects the entire operational lifecycle:
+InstallPass exists to solve a cross-industry problem: organizations do not have a single, reliable, continuously updated operational representation of everything they have built, installed, connected, modified and maintained.
 
-1. Customer registration.
-2. Property and site management.
-3. Equipment registration.
-4. Installation documentation.
-5. Technician assignment.
-6. Service scheduling.
-7. Preventive and corrective maintenance.
-8. Customer communication.
-9. Support requests.
-10. Technical history and reporting.
+Knowledge about physical infrastructure is distributed across engineering systems, management software, databases, spreadsheets, technical documentation, equipment configurations, monitoring systems, photographs, inspections, and the individual knowledge of employees and contractors. These sources do not necessarily share the same structure or meaning.
 
-Each subscribing company will have its own organizational environment, managing its customers, technicians, locations, installations, equipment, documents, and service operations.
+The result is infrastructure that exists physically, but whose operational context may be fragmented.
 
-Rather than focusing exclusively on a single industry, InstallPass is designed around reusable operational workflows that can be adapted to different technical service businesses.
+InstallPass aims to resolve this by creating an intelligence layer that connects these sources and transforms their data into a coherent operational representation — one that distinguishes what is declared from what is evidenced, what was planned from what was installed, and what is currently known from what is merely assumed.
+
+## The Fundamental Proposal
+
+> InstallPass is a universal installation passport and infrastructure intelligence platform that creates and maintains evidence-backed digital representations of physical systems, connecting their assets, relationships, configurations, dependencies, changes and operational history throughout their lifecycle.
+
+## What InstallPass Must Be Able To Do
+
+| Capability | Description |
+|---|---|
+| **Understand** | Comprehend the structure of systems and the relationships between their components. |
+| **Remember** | Preserve history, data provenance, and changes to infrastructure. |
+| **Observe** | Incorporate information from sensors, external systems, documents, and inspections. |
+| **Reason** | Identify divergences, dependencies, risks, and possible consequences of changes. |
+| **Reconcile** | Compare what was planned, what was implemented, and what is currently observed. |
+| **Act** | Transform analyses into recommendations, processes, and authorized actions. |
+
+An important distinction: InstallPass does not need to directly control all physical infrastructure. Initially, it needs to understand it through authorized and reliable data. This enables a universal architecture that does not depend on a specific manufacturer, protocol, or industry.
 
 ## Product Positioning
 
-**InstallPass — Field Service & Asset Lifecycle Management SaaS**
+**InstallPass — Universal Installation Passport & Infrastructure Intelligence Platform**
 
-A unified operational platform connecting customer management, installation records, equipment tracking, field service operations, and maintenance workflows.
+*Every installation. One living passport.*
 
-The central idea is to create a persistent operational history for every installed asset, connecting the equipment, its physical location, the customer, the technicians, and every service performed throughout its lifecycle.
+A platform that provides persistent digital identity, operational memory, and contextual intelligence for physical and technical systems throughout their lifecycle.
+
+The central idea is to create a persistent operational identity for every installed system — connecting the system, its components, its physical location, the responsible organizations, the evidence of its state, and every change throughout its lifecycle.
 
 ---
 
 # The Problem
 
-Many technical service businesses rely on disconnected tools to manage their operations.
+Organizations that work with physical infrastructure face a transversal problem:
 
-Customer information may be stored in one application, installation photographs in another, equipment details in spreadsheets, maintenance schedules in calendars, and customer conversations in messaging applications.
+**They do not possess a single, reliable, and continuously updated operational representation of everything they have constructed, installed, connected, modified, and maintain.**
+
+Customer information may be stored in one application, engineering drawings in another, equipment configurations in spreadsheets, maintenance schedules in calendars, inspection photographs in messaging applications, and sensor data in monitoring platforms.
 
 This fragmentation creates several operational difficulties:
 
 - Incomplete installation documentation.
 - Difficulty identifying previously installed equipment.
 - Lost or inaccessible technical records.
-- Lack of centralized maintenance history.
-- Missed service appointments.
-- Inefficient technician scheduling.
+- Lack of centralized maintenance and change history.
+- Inability to reconstruct how a system was configured at a given point in time.
+- Missed service appointments and inefficient technician scheduling.
 - Poor visibility into ongoing field operations.
 - Disorganized customer communication.
 - Difficulty tracking warranties and maintenance obligations.
-- Limited visibility into equipment conditions and service history.
+- No reliable way to distinguish declared information from evidenced information.
+- Limited ability to assess the impact of a change across dependencies.
+- Knowledge loss when a service provider changes.
 
-These problems become more significant as businesses acquire more customers, install more equipment, expand their technical teams, and manage recurring maintenance operations.
+These problems become more significant as organizations acquire more customers, install more equipment, expand their technical teams, and manage recurring maintenance and change operations.
 
-InstallPass aims to bring these workflows into one centralized operational environment.
+InstallPass aims to bring these fragmented sources into one coherent, evidence-backed operational representation.
 
 ---
 
@@ -113,233 +132,402 @@ InstallPass aims to bring these workflows into one centralized operational envir
 
 ## Vision
 
-Build a flexible platform that connects every stage of technical service operations, from the initial customer relationship to installation, maintenance, repair, and eventual equipment replacement.
+Build a platform that connects every stage of physical infrastructure operations — from design and installation through maintenance, change, and eventual decommissioning — around a persistent digital passport that survives changes in equipment, vendors, and responsible organizations.
 
-The long-term vision is to provide businesses with a centralized digital record of their customers, physical locations, installed assets, and operational activities.
+The long-term vision is to provide organizations with a centralized, evidence-backed digital record of their physical systems, their components, their relationships, and their operational history.
 
 ## Mission
 
-Simplify the management of installations, equipment, technical teams, and customer relationships through a unified operational platform.
+Create and maintain evidence-backed digital representations of physical systems, connecting their assets, relationships, configurations, dependencies, changes, and operational history throughout their lifecycle.
 
 ## Core Principles
 
-- **Centralization:** Keep operational information accessible in one environment.
-- **Traceability:** Maintain a structured history of installations and maintenance activities.
-- **Operational Efficiency:** Reduce manual processes and fragmented workflows.
-- **Asset Lifecycle Management:** Track equipment throughout its operational lifecycle.
-- **Customer Transparency:** Provide customers with appropriate access to relevant service records.
-- **Flexibility:** Support different technical industries through configurable workflows.
-- **Security:** Protect business information through tenant-aware authorization.
-- **Scalability:** Design an architecture capable of evolving with growing organizations.
+- **Persistent Identity:** Every installed system has a digital identity that does not change when components, vendors, or owners change.
+- **Evidence over Assumption:** The platform distinguishes declared, observed, validated, and unknown information.
+- **Traceability:** Maintain a structured, versioned history of installations, changes, and maintenance activities.
+- **Temporal Representation:** Reconstruct how infrastructure was organized at different points in time.
+- **Cross-System Intelligence:** Identify divergences, propagate impacts through dependencies, and explain which components may be affected.
+- **Vendor-Neutral Interoperability:** Normalize, correlate, and expose data from different sources without requiring customers to replace their existing systems.
+- **Security:** Protect business information through tenant-aware authorization and explicit access grants.
+- **Progressive Complexity:** Introduce advanced capabilities only when their value and operational requirements are demonstrated.
 
 ---
 
-# Target Industries
+# The Installation Passport
 
-InstallPass is intended to support businesses that work with physical installations, technical equipment, and recurring field services.
+The central entity of InstallPass is the **Installation Passport**.
 
-## Initial Target Markets
+It is not merely an equipment record or a PDF document. It is a persistent, structured, versioned digital record fed by evidence.
 
-| Industry | Potential Use Cases |
+Each passport has six fundamental dimensions:
+
+| Dimension | Description |
 |---|---|
-| Residential Automation | Smart home installations, device registration, maintenance, and support |
-| Security Systems | CCTV, alarms, access control, and surveillance equipment |
-| Networking and Telecommunications | Network installations, infrastructure records, and technical maintenance |
-| Solar Energy | Solar equipment registration, installation documentation, and inspections |
-| HVAC and Climate Control | Equipment installation, preventive maintenance, and service history |
-| Fire Protection Systems | Fire alarms, detection equipment, inspections, and maintenance |
+| **Identity** | Persistent identifier, system type, origin, location, and responsible parties. |
+| **Composition** | Equipment, components, connections, dependencies, and hierarchies. |
+| **Evidence** | Documents, photographs, inspections, measurements, sources, and proofs. |
+| **Lifecycle** | Installation, commissioning, changes, maintenance, and decommissioning. |
+| **State** | Expected, implemented, and currently observed state, with confidence indicators. |
+| **Intelligence** | Analysis of dependencies, divergences, changes, and operational impact. |
 
-## Potential Future Markets
+## The Meaning of the Name
 
-- Industrial equipment maintenance.
-- Commercial building installations.
-- Electrical infrastructure.
-- Technical facility management.
-- Specialized equipment servicing.
-- Other businesses with installation and asset lifecycle requirements.
+**Install — Installation Identity**
 
-These are potential expansion markets, not confirmed customer segments.
+Represents what was installed, built, deployed, or integrated into a physical or technical environment. It is not limited to residential installation. It can be an industrial plant, an energy system, a smart building, a network infrastructure, or a set of equipment.
 
-## Initial Market Strategy
+**Pass — Digital Passport & Continuity**
 
-The initial validation phase will prioritize residential automation, security systems, access control, and networking service businesses.
+Represents the digital identity that accompanies this system throughout its lifecycle. The passport can accompany the infrastructure when it is delivered to the customer, passes to another technical team, receives new equipment, undergoes changes, is inspected or repaired, changes owner or provider, or is modernized or decommissioned.
 
-These industries share several operational characteristics:
+The name is not just a brand. It describes the fundamental unit of the product.
 
-- Customer locations containing installed equipment.
-- Installation documentation requirements.
-- Multiple devices and manufacturers.
-- Recurring maintenance needs.
-- Technical support requests.
-- Technician scheduling and field operations.
+## Practical Example
 
-Additional industries will be considered according to customer feedback and demonstrated product demand.
+A solar plant receives an Installation Passport. Its passport identifies the installation and organizes:
+
+- Photovoltaic panels.
+- Inverters.
+- Protection systems.
+- Transformers.
+- Electrical connections.
+- Monitoring systems.
+- Engineering documentation.
+- Inspections and replacements.
+
+Years later, a different company takes over maintenance. Instead of starting from scratch, it receives authorized access to the passport, consults the history, identifies the changes made, and continues recording the evolution of that infrastructure.
+
+The same concept works for a building, a telecommunications network, or a production line.
+
+**InstallPass does not only follow the equipment. It follows the identity and history of the installed system.**
+
+---
+
+# Five Core Pillars
+
+InstallPass differentiates itself not through the quantity of features, but through the way it maintains the digital identity of infrastructure.
+
+| Pillar | What InstallPass Does |
+|---|---|
+| **01. Universal System Representation** | A vendor-neutral representation that describes physical, logical, and digital entities, their properties, and their relationships. |
+| **02. Evidence-Based State Intelligence** | The platform does not store only a current value. It maintains origin, time, observation method, evidence, and confidence associated with the data. |
+| **03. Temporal Infrastructure Graph** | The infrastructure representation changes over time. It is possible to reconstruct its composition and relationships at a given period. |
+| **04. Cross-System Change Intelligence** | The platform identifies divergences between states, propagates impacts through dependencies, and explains which components may be affected. |
+| **05. Vendor-Neutral Interoperability** | Data from different sources is normalized, correlated, and made available through open interfaces, without requiring the customer to replace existing systems. |
+
+The competitive hypothesis is this combination: **a universal, temporal, evidence-oriented model capable of transforming fragmented information into explainable operational intelligence.**
+
+The advantage will not be in the graph alone, but in the quality of information, the ability to update it, the history, the interoperability, and the precision of the analyses.
+
+---
+
+# What Makes the Passport Different
+
+The distinction is in the continuity and reliability of information.
+
+| Conventional Record | InstallPass |
+|---|---|
+| Equipment registration | Persistent digital identity |
+| Current state | Versioned states over time |
+| Component list | Composition and dependency graph |
+| Attached documents | Evidence with origin and context |
+| Activity history | Structured timeline |
+| Data update | State comparison and reconciliation |
+| Company-level access | Authorized sharing between organizations |
+| Maintenance report | Accumulated knowledge about infrastructure |
+
+A critical technical detail: the passport cannot confuse declared information with proven information.
+
+For example:
+
+- A technician declares that equipment was installed.
+- A photograph visually proves its presence, but not necessarily its operation.
+- A test records that a certain requirement was met.
+- An integration reports the state observed by the equipment.
+- An independent inspection can confirm or contest the record.
+
+InstallPass must preserve these differences. This allows it to produce something far more useful than simply showing data on a screen: a representation with context about **what we know, how we know it, and when we know it.**
+
+---
+
+# Passport Continuity
+
+This is where the name gains even more strength.
+
+Consider that three companies participate in the life of an infrastructure:
+
+```mermaid
+flowchart LR
+    A["Company A<br/>Installation<br/><br/>Registers components,<br/>documents installation,<br/>runs tests,<br/>creates passport"]
+    B["Company B<br/>Operations<br/><br/>Receives authorized access,<br/>consults installed system,<br/>records operational changes"]
+    C["Company C<br/>Maintenance<br/><br/>Continues history,<br/>adds inspections,<br/>maintains records"]
+
+    A -- "Authorized handover" --> B
+    B -- "Authorized handover" --> C
+
+    P[("One persistent<br/>Installation Passport")]
+    A -.-> P
+    B -.-> P
+    C -.-> P
+```
+
+The infrastructure maintains its identity and documentary continuity even when service providers change.
+
+This creates an interesting proposition: the passport does not necessarily belong to the provider that performed the installation. The owner or authorized party responsible for the infrastructure can control who consults and who updates specific parts of the records.
+
+Three principles are established:
+
+1. The passport identity does not change when the provider changes.
+2. Changes are attributed to whoever recorded them, with origin and date.
+3. Access and rights over each piece of data are controlled, without assuming that one company can share everything another recorded.
+
+There is no need for blockchain or NFTs. Persistent identifiers, access control, versioned history, auditing, and structured export are more important foundations.
+
+---
+
+# State Model
+
+InstallPass does not create only a `status` field saying the system is operational. It must distinguish:
+
+| State | Meaning |
+|---|---|
+| **As-Designed** | Planned configuration. |
+| **As-Installed** | Configuration documented at delivery. |
+| **As-Observed** | Configuration observed by a source. |
+| **As-Reconciled** | Consolidated state after evaluating the information. |
+
+Each important property must have its own provenance. For example, the system may know that equipment was installed through a report, but may not have evidence that it is still functioning today. This must appear as a limitation of knowledge, not as a false indication that the equipment is operational.
+
+## State Flow
+
+```mermaid
+flowchart LR
+    D["As-Designed"]
+    I["As-Installed"]
+    O["As-Observed"]
+    R["As-Reconciled"]
+
+    D --> I
+    I --> R
+    O --> R
+    R -. "New evidence / observation" .-> O
+    O --> R
+```
+
+---
+
+# Target Industries and Domain Profiles
+
+InstallPass is designed with a universal architecture but a progressive go-to-market.
+
+- **Architecture:** horizontal, extensible, and industry-independent.
+- **Data model:** shared core with specialized extensions.
+- **Product:** a platform with common capabilities.
+- **Go-to-market:** progressive validation in different segments.
+
+The platform does not create one product for residential automation, another for industry, and another for buildings. It creates a core capable of representing all these environments.
+
+## Universal Infrastructure Model
+
+```mermaid
+flowchart TB
+    subgraph UNIVERSAL["Universal Core"]
+        ID["Identity"]
+        PASS["Passport"]
+        GRAPH["Graph"]
+        EVID["Evidence"]
+        LIFE["Lifecycle"]
+        INTEL["Intelligence"]
+    end
+
+    subgraph DOMAINS["Domain Profiles"]
+        IND["Industrial Systems<br/>Machines, production lines, processes"]
+        BLD["Smart Buildings<br/>HVAC, lighting, energy, building systems"]
+        NRG["Energy Infrastructure<br/>Generation, distribution, storage"]
+        DIG["Digital Infrastructure<br/>Networks, servers, data centers"]
+        UTL["Utilities<br/>Water, sanitation, distribution"]
+        TEC["Technical Installations<br/>Installed systems, maintenance"]
+    end
+
+    subgraph EXT["Extensions & Connectors"]
+        PROTO["Protocols, manufacturers,<br/>data sources, specific properties,<br/>and integrations"]
+    end
+
+    UNIVERSAL --> DOMAINS
+    DOMAINS --> EXT
+```
+
+The same conceptual model should represent a camera, a transformer, a turbine, a server, a hydraulic pump, or a complete HVAC system. What changes is their typing, their properties, and their specific behaviors. What remains is the ability to identify entities, relate them, observe their states, and record their evolution.
+
+## How to Preserve Universality
+
+Four rules are established:
+
+1. No domain can require changing the core to add a specific property.
+2. Attributes and relationships must use typed, versioned schemas.
+3. Connectors must translate external data into InstallPass's canonical model.
+4. Specific extensions cannot compromise passport interoperability.
+
+Standards such as Asset Administration Shell and Brick Schema may serve as references for interoperability and semantic modeling. Their compatibility should be studied before defining a proprietary schema. InstallPass should not attempt to invent a new universal data standard alone.
+
+## Initial Validation Contexts
+
+Although the architecture is universal, three distinct contexts should be validated initially:
+
+| Environment | What to Validate |
+|---|---|
+| Smart Buildings | Composition and dependencies between systems. |
+| Network Infrastructure | Configurations, connections, and changes. |
+| Industrial Equipment | Identity, evidence, and asset history. |
+
+The question is not which module each sector needs. It is: **can the same Installation Passport adequately represent these three environments without fundamental changes to the core?**
+
+This is a way to test whether universality truly exists.
 
 ---
 
 # Product Structure
 
-InstallPass is organized around interconnected operational domains.
-
-The platform is intended to provide one shared environment in which customer, location, equipment, installation, scheduling, and service information remain connected.
+InstallPass is organized around the passport as its central unit, supported by interconnected operational domains.
 
 | Domain | Responsibility |
 |---|---|
-| Customer Management | Customer profiles and relationship history |
-| Site Management | Properties, buildings, and service locations |
-| Asset Management | Equipment identification and lifecycle records |
-| Installation Management | Installation documentation and technical records |
-| Scheduling | Appointments and technician availability |
-| Field Operations | Work orders and service execution |
-| Maintenance | Preventive and corrective maintenance |
-| Customer Communication | Conversations, follow-ups, and support |
-| Spatial Visualization | Equipment positioning and location context |
-| Organization Management | Company workspaces, users, and permissions |
+| **InstallPass Identity** | Persistent identity of installed systems and assets. |
+| **InstallPass Graph** | Representation of components, relationships, hierarchies, and dependencies. |
+| **InstallPass Evidence** | Evidence, documentation, observations, sources, and provenance. |
+| **InstallPass Lifecycle** | Events, versions, changes, states, and continuity. |
+| **InstallPass Intelligence** | Drift detection, change impact, diagnosis, and contextual analysis. |
+| **Operational Capabilities** | Field service, scheduling, CRM, and maintenance connected to passports. |
+
+The commercial interface would be built around passports, and operational tools would be connected to them. For example, a work order would update the operational context of a passport. An inspection would add evidence. An approved change would produce a new version of the system.
 
 ---
 
 # Core Modules
 
-## 1. Customer and Site Management
+## 1. InstallPass Identity
 
-A centralized environment for managing customers, properties, commercial locations, and service destinations.
-
-### Planned Capabilities
-
-- Customer registration.
-- Individual and business customer profiles.
-- Contact information.
-- Multiple properties per customer.
-- Multiple locations per organization.
-- Site addresses and access information.
-- Customer notes.
-- Service history.
-- Associated installations and equipment.
-- Customer activity history.
-
-Each customer can have one or more locations, and each location can contain multiple installations and registered assets.
-
-## 2. Asset and Installation Management
-
-The central operational module of InstallPass.
-
-It allows companies to register equipment, associate assets with physical locations, and maintain structured installation records.
+Persistent identity for systems and installed assets.
 
 ### Planned Capabilities
 
-- Equipment registration.
-- Asset identification.
-- Manufacturer and model information.
-- Serial number tracking.
-- Equipment categories.
-- Installation dates.
-- Installation locations.
-- Warranty information.
-- Equipment status.
-- Technical specifications.
-- Installation photographs.
-- Manuals and technical documents.
-- Installation reports.
-- Service history.
+- Persistent InstallPass identifiers.
+- System and asset identity registry.
+- External identifier mapping (serial numbers, manufacturer IDs).
+- Subject types (System, Asset).
+- Origin and responsible organization records.
+- Location association.
+- Identity resolution and deduplication.
 
-Assets will be connected to their corresponding customers, sites, installations, and maintenance records.
+Identifiers are opaque, globally unique, and detached from personal information or location itself.
 
-## 3. Service Scheduling and Dispatch
+Example (illustrative):
 
-A scheduling environment designed to coordinate technicians, field appointments, and operational activities.
+```text
+IP-SYS-7F2A9C
+IP-AST-41B8D2
+IP-AST-91C7F4
+```
 
-### Planned Capabilities
+## 2. InstallPass Graph
 
-- Calendar-based scheduling.
-- Daily, weekly, and monthly views.
-- Technician availability.
-- Appointment assignment.
-- Service duration estimates.
-- Scheduling conflicts.
-- Appointment rescheduling.
-- Service priorities.
-- Technician workload visibility.
-- Customer appointment reminders.
-- Service status tracking.
+The connected representation of infrastructure.
 
-Future versions may explore intelligent technician assignment and route optimization.
+### Planned Relationship Types
 
-## 4. Maintenance Management
+```text
+CONTAINS
+CONNECTED_TO
+DEPENDS_ON
+LOCATED_IN
+POWERED_BY
+CONTROLLED_BY
+MONITORS
+REPLACES
+PART_OF
+```
 
-A module for organizing preventive and corrective maintenance activities.
+These relationships must be typed and carry temporal context when necessary. A connection may have been valid during a period and then removed. The history must not disappear.
 
-### Planned Capabilities
+## 3. InstallPass Evidence
 
-- Maintenance scheduling.
-- Preventive maintenance plans.
-- Corrective maintenance records.
-- Recurring maintenance.
-- Maintenance history.
-- Equipment condition records.
-- Warranty expiration notifications.
-- Maintenance reminders.
-- Technical inspection records.
-- Service completion reports.
+Responsible for preserving information sources.
 
-Maintenance activities will be associated with specific assets and customer locations.
+### Evidence Types
 
-## 5. Customer Relationship Management
+- Photographs.
+- Engineering files.
+- Test results.
+- Measurements.
+- Inspections.
+- Configuration exports.
+- Sensor data.
+- Technical reports.
 
-A specialized customer relationship module integrated with technical service operations.
+Each piece of evidence must have origin, record time, author or responsible connector, relationship to the passport, and reliability classification.
 
-Instead of functioning as a generic CRM, this module connects customer communication directly to installations, equipment, appointments, and support requests.
+## 4. InstallPass Lifecycle
 
-### Planned Capabilities
+A structured timeline of events such as:
 
-- Customer profiles.
-- Contact history.
-- Internal notes.
-- Customer activity timeline.
-- Support requests.
-- Conversation records.
-- Follow-up reminders.
-- Service-related communication.
-- Customer interaction history.
-- Contact and service status tracking.
+```text
+PASSPORT_CREATED
+INSTALLATION_STARTED
+ASSET_REGISTERED
+COMMISSIONING_COMPLETED
+SYSTEM_MODIFIED
+COMPONENT_REPLACED
+INSPECTION_RECORDED
+STATE_RECONCILED
+SYSTEM_DECOMMISSIONED
+```
 
-The goal is to provide businesses with the context required to understand each customer relationship.
+An immutable event ledger is used for history, with updated projections for fast queries. Full event sourcing is not mandatory. The goal is to preserve history, not to increase complexity unnecessarily.
 
-### Messaging Integrations
+## 5. InstallPass Versioning
 
-Future versions may support integrations with official communication platforms, including the WhatsApp Business Platform.
+Compares different versions of the infrastructure.
 
-Potential capabilities include:
+For example:
 
-- Incoming customer messages.
-- Conversation association with customer profiles.
-- Support request creation.
-- Message history.
-- Appointment confirmations.
-- Service notifications.
-- Follow-up communication.
+- **Version 1:** Initial design.
+- **Version 2:** Delivered installation.
+- **Version 3:** Addition of new components.
+- **Version 4:** Equipment replacement.
+- **Version 5:** Configuration observed during inspection.
 
-Messaging functionality will depend on authorized APIs, integration requirements, and applicable platform policies.
+The platform can reconstruct a historical version without losing the current representation.
 
-## 6. Work Orders and Support Management
+## 6. InstallPass Intelligence
 
-A structured workflow for managing field service requests and technical work.
+Advanced capabilities built on top of structured data, history, relationships, and evidence:
 
-### Planned Capabilities
+- Graph traversal.
+- Dependency analysis.
+- Change detection.
+- State reconciliation.
+- Configuration drift.
+- Impact analysis.
+- Natural language querying.
+- Diagnostic reasoning.
 
-- Service request creation.
-- Work order generation.
-- Assignment to technicians.
-- Priority classification.
-- Task descriptions.
-- Related equipment.
-- Customer and location association.
-- Service status.
-- Technical observations.
-- Photographic evidence.
-- Completion reports.
-- Service history.
+Intelligence starts with deterministic rules and structured queries over the data. AI is added as a layer of interpretation, extraction, and explanation, always linking answers to evidence. A language model would never be allowed to modify a passport on its own or assume that a diagnostic hypothesis is a fact.
 
-Work orders will provide a consistent record of the activities performed by the technical team.
+## 7. Operational Capabilities
+
+Field service, scheduling, CRM, and maintenance are not the core of the product. They are operational features connected to the passport.
+
+### Planned Operational Capabilities
+
+- Customer and site management.
+- Technician assignment and scheduling.
+- Work orders and support requests.
+- Preventive and corrective maintenance.
+- Customer communication and activity timeline.
+- Warranty tracking.
+- Documentation and photo records.
+
+Each operational activity updates or references the corresponding passport context.
 
 ---
 
@@ -347,12 +535,15 @@ Work orders will provide a consistent record of the activities performed by the 
 
 | Feature | Description |
 |---|---|
-| Customer Management | Centralized customer profiles and activity history |
-| Site Management | Management of customer properties and service locations |
-| Asset Management | Registration and tracking of installed equipment |
-| Installation Records | Documentation of installations and configuration details |
-| Digital Asset Passport | Structured lifecycle history for individual assets |
-| QR Code Identification | Quick access to authorized asset or installation records |
+| Persistent Installation Identity | Identity that survives component, vendor, and ownership changes |
+| Evidence-Based Passport | Information linked to evidence and identifiable sources |
+| Temporal System Graph | Reconstruct infrastructure organization at different times |
+| State Reconciliation | Compare planned, installed, and observed states |
+| Passport Continuity | Authorized continuity and sharing between organizations |
+| Cross-System Change Intelligence | Impact analysis across dependencies |
+| Vendor-Neutral Interoperability | Normalized data from heterogeneous sources |
+| Universal System Representation | Vendor-independent entity and relationship modeling |
+| QR Code Identification | Quick access to authorized passport or installation records |
 | Service Scheduling | Calendar-based service and appointment management |
 | Technician Management | Team organization and service assignment |
 | Work Orders | Creation and tracking of technical tasks |
@@ -363,87 +554,63 @@ Work orders will provide a consistent record of the activities performed by the 
 | Photo Records | Photographic evidence of installations and service activities |
 | 2D Visualization | Interactive floor plans and equipment positioning |
 | 3D Visualization | Future spatial visualization of installations and assets |
-| Reporting | Operational and service activity reports |
+| Reporting | Operational and infrastructure intelligence reports |
 | Multi-Tenant Architecture | Isolated organizational environments |
 
 All features listed above represent the product vision. Their implementation status will be documented separately.
 
 ---
 
-# Digital Asset Passport
+# Universal Infrastructure Model
 
-One of the central concepts behind InstallPass is the **Digital Asset Passport**.
+The same conceptual model represents systems across industries. What changes is their typing, properties, and specific behaviors. What remains is the ability to identify entities, relate them, observe their states, and record their evolution.
 
-Each registered asset can have a persistent digital record containing relevant information throughout its lifecycle.
+## Conceptual Hierarchy
 
-Instead of treating equipment as a simple inventory entry, InstallPass aims to maintain a structured history of its installation, configuration, maintenance, and servicing activities.
+```mermaid
+flowchart TB
+    SUBJECT["Passport Subject<br/>(entity whose identity is documented)"]
+    SYS["System<br/>Complete physical or technical system"]
+    AST["Asset<br/>Individual component"]
 
-### Asset Information Structure
+    PASS["Installation Passport"]
+    ID["Identity"]
+    VER["Versions"]
+    REL["Relationships"]
+    EVI["Evidence"]
+    EVT["Events"]
+    STA["States"]
 
-```text
-Asset
-│
-├── Identification
-│   ├── Asset ID
-│   ├── QR Code
-│   ├── Manufacturer
-│   ├── Model
-│   └── Serial Number
-│
-├── Ownership and Location
-│   ├── Customer
-│   ├── Site
-│   ├── Building
-│   ├── Floor
-│   └── Room or Area
-│
-├── Installation
-│   ├── Installation Date
-│   ├── Responsible Technician
-│   ├── Installation Report
-│   ├── Photos
-│   └── Technical Documentation
-│
-├── Warranty
-│   ├── Warranty Provider
-│   ├── Start Date
-│   └── Expiration Date
-│
-├── Maintenance
-│   ├── Maintenance Schedule
-│   ├── Previous Services
-│   ├── Inspection Records
-│   └── Repair History
-│
-└── Lifecycle
-    ├── Current Status
-    ├── Modification History
-    ├── Replacement Records
-    └── Decommissioning Information
+    SUBJECT --> SYS
+    SUBJECT --> AST
+    SYS --> PASS
+    AST --> PASS
+    PASS --> ID
+    PASS --> VER
+    PASS --> REL
+    PASS --> EVI
+    PASS --> EVT
+    PASS --> STA
 ```
 
-## QR Code Access
+## Concept Separation
 
-Assets and installations may receive unique QR Codes.
+- **System:** what exists as a physical or technical system.
+- **Installation:** the event or process by which a system was deployed, assembled, configured, or commissioned.
+- **Asset:** an individual component belonging to one or more operational contexts, as the domain permits.
+- **Passport:** the persistent digital identity that organizes the history and information of the entity.
 
-Scanning a QR Code could provide authorized users with access to the corresponding digital record.
+This distinction matters because an installation is a lifecycle event, not necessarily the physical entity that continues to exist.
 
-Potential use cases include:
+## Domain Extensibility
 
-- Technicians identifying equipment during a field visit.
-- Customers accessing approved installation documentation.
-- Managers checking equipment history.
-- Support teams identifying assets associated with a service request.
-
-Public or customer-facing QR Code pages must expose only explicitly authorized information.
+All possible equipment attributes are not placed in fixed columns. Instead, a core of typed, extensible attributes is created, with versioned schemas per domain. A transformer may have electrical properties, while an industrial machine has mechanical properties, without needing to change the platform core for each sector.
 
 ---
 
 # Spatial Visualization
 
-InstallPass is intended to explore spatial visualization as a way to connect equipment records with their physical installation environments.
-
-The purpose is to help technicians and managers understand where equipment is located and how it relates to a specific site, building, room, or installation.
+Spatial visualization connects passport records with their physical installation environments. The purpose is to help technicians, managers, and owners understand where equipment is located and how it relates to a specific site, building, room, or installation.
 
 ## 2D Floor Plan Visualization
 
@@ -456,7 +623,7 @@ An initial approach may use uploaded floor plans, images, or simplified diagrams
 - Room identification.
 - Equipment positioning.
 - Interactive asset markers.
-- Links between visual elements and asset records.
+- Links between visual elements and passport records.
 - Status indicators.
 - Service location references.
 
@@ -471,7 +638,7 @@ Future versions may introduce 3D visualization of buildings, rooms, installation
 - Room and floor navigation.
 - Asset selection.
 - Equipment details.
-- Maintenance history access.
+- Maintenance and change history access.
 - Installation visualization.
 - Spatial relationships between equipment.
 
@@ -479,9 +646,7 @@ The initial direction is to support existing models and visualization formats wh
 
 ## Digital Twin Exploration
 
-A future direction is to connect spatial representations with operational asset information.
-
-This could allow a business to visualize equipment and associated operational records through a digital representation of its physical environment.
+A future direction is to connect spatial representations with operational passport information. This could allow an organization to visualize equipment and associated operational records through a digital representation of its physical environment.
 
 Potential future integrations may introduce sensor telemetry and external system data.
 
@@ -489,19 +654,23 @@ Potential future integrations may introduce sensor telemetry and external system
 
 ---
 
-# Scheduling and Field Operations
+# Field Operations Connected to the Passport
 
-InstallPass aims to connect service scheduling with the actual operational work performed by technicians.
+Field service, scheduling, and maintenance are operational capabilities connected to passport identity.
 
-Appointments should be associated with customers, locations, work orders, and relevant equipment.
+Appointments should be associated with customers, locations, work orders, relevant equipment, and the corresponding passport.
 
-### Example Service Appointment
+## Example Service Appointment
 
 ```yaml
 service:
   customer: "Example Company"
   location: "Downtown Branch"
   type: "Equipment Maintenance"
+
+  passport:
+    code: "IP-SYS-7F2A9C"
+    subject: "HVAC System - East Wing"
 
   technician:
     name: "Assigned Technician"
@@ -516,27 +685,30 @@ service:
   status: "Scheduled"
 
   related_assets:
-    - "ASSET-001"
-    - "ASSET-002"
+    - "IP-AST-41B8D2"
+    - "IP-AST-91C7F4"
 ```
 
 This example illustrates a possible data representation, not an implemented configuration format.
 
-### Scheduling Workflow
+## Operational Workflow
 
 ```mermaid
 flowchart TD
     A[Customer or Manager Creates Request] --> B[Service Request Registered]
-    B --> C[Service Requirements Reviewed]
-    C --> D[Technician Assigned]
-    D --> E[Appointment Scheduled]
-    E --> F[Technician Performs Service]
-    F --> G[Work Order Updated]
-    G --> H[Service Report Recorded]
-    H --> I[Customer History Updated]
+    B --> C[Passport Context Resolved]
+    C --> D[Requirements and Dependencies Reviewed]
+    D --> E[Technician Assigned]
+    E --> F[Appointment Scheduled]
+    F --> G[Technician Performs Service]
+    G --> H[Work Order Updated]
+    H --> I[Evidence Recorded]
+    I --> J[Service Report Recorded]
+    J --> K[Passport Context Updated]
+    K --> L[Customer History Updated]
 ```
 
-### Future Scheduling Capabilities
+## Future Operational Capabilities
 
 - Automatic appointment reminders.
 - Technician availability management.
@@ -549,30 +721,31 @@ flowchart TD
 
 ---
 
-# Customer Relationship Management
+# Customer Relationship Context
 
-Customer management will be integrated with the complete service lifecycle.
+Customer management is integrated with the complete service and passport lifecycle.
 
 For example, when a customer reports an equipment problem, an authorized employee could:
 
 1. Open the customer's profile.
 2. Identify the associated property or service location.
-3. Review the registered installations.
-4. Locate the affected equipment.
-5. Consult the equipment's maintenance history.
-6. Register a support request.
-7. Associate relevant communication with the request.
-8. Schedule a technician visit.
-9. Record the technical intervention.
-10. Update the equipment and customer history.
+3. Review the registered installations and passports.
+4. Locate the affected equipment within the passport graph.
+5. Consult the equipment's maintenance and change history.
+6. Review the evidence associated with its current state.
+7. Register a support request.
+8. Associate relevant communication with the request.
+9. Schedule a technician visit.
+10. Record the technical intervention and new evidence.
+11. Update the passport and customer history.
 
 ## Customer Portal
 
 A future customer-facing portal may allow customers to access selected information about their own properties and services.
 
-Potential capabilities include:
+### Potential Capabilities
 
-- Installation records.
+- Installation passport summaries.
 - Authorized equipment information.
 - Warranty details.
 - Service history.
@@ -581,7 +754,7 @@ Potential capabilities include:
 - Relevant technical documents.
 - Service request creation.
 
-Customer access will be restricted to information explicitly authorized by the corresponding business.
+Customer access is restricted to information explicitly authorized by the corresponding organization.
 
 ---
 
@@ -589,7 +762,7 @@ Customer access will be restricted to information explicitly authorized by the c
 
 The proposed architecture follows a **modular monolith** approach.
 
-The application will be organized around well-defined business domains while avoiding unnecessary distributed infrastructure.
+The application is organized around well-defined business domains while avoiding unnecessary distributed infrastructure.
 
 The architecture separates presentation, application orchestration, business logic, data access, and external integrations.
 
@@ -598,30 +771,44 @@ The architecture separates presentation, application orchestration, business log
 ```mermaid
 flowchart TB
     subgraph CLIENTS["Client Layer"]
-        WEB["Web Application"]
-        PWA["Mobile PWA"]
+        WEB["Passport Explorer / Web Application"]
+        FIELD["Field Interface"]
         PORTAL["Customer Portal"]
+        API_CLIENT["API Consumers"]
     end
 
     subgraph APPLICATION["Application Layer"]
         API["API / Application Backend"]
 
-        subgraph MODULES["Business Modules"]
-            ORG["Organization Management"]
+        subgraph PASSPORT_CORE["Installation Passport Core"]
+            ID["Identity Registry"]
+            GRAPH["System Graph"]
+            EVID["Evidence Engine"]
+            LIFE["Lifecycle Ledger"]
+            VER["Version Engine"]
+            ACCESS["Access & Exchange"]
+        end
+
+        subgraph INTELLIGENCE["InstallPass Intelligence"]
+            GANALYSIS["Graph Analysis"]
+            RECON["State Reconciliation"]
+            DRIFT["Drift Detection"]
+            IMPACT["Impact Analysis"]
+        end
+
+        subgraph OPERATIONAL["Operational Capabilities"]
             CRM["Customer & Site Management"]
-            ASSET["Asset & Installation Management"]
             SCHED["Scheduling & Dispatch"]
             WORK["Work Orders & Support"]
             MAINT["Maintenance Management"]
             COMMS["Customer Communication"]
-            SPACE["Spatial Visualization"]
         end
     end
 
     subgraph CORE["Core Platform"]
         AUTH["Authentication & Authorization"]
         TENANT["Tenant Context & Isolation"]
-        EVENTS["Application Events"]
+        EVENTS["Application Events / Outbox"]
         JOBS["Background Job Processing"]
     end
 
@@ -635,31 +822,43 @@ flowchart TB
         MSG["Messaging Providers"]
         CAL["Calendar Services"]
         MAP["Mapping Services"]
-        PAY["Billing Providers"]
+        BILL["Billing Providers"]
         DOC["Document Processing"]
+        SENSOR["Sensor / External Systems"]
     end
 
     WEB --> API
-    PWA --> API
+    FIELD --> API
     PORTAL --> API
+    API_CLIENT --> API
 
-    API --> MODULES
-    MODULES --> AUTH
-    MODULES --> TENANT
-    MODULES --> EVENTS
+    API --> PASSPORT_CORE
+    API --> INTELLIGENCE
+    API --> OPERATIONAL
+
+    PASSPORT_CORE --> AUTH
+    PASSPORT_CORE --> TENANT
+    PASSPORT_CORE --> EVENTS
+
+    OPERATIONAL --> AUTH
+    OPERATIONAL --> TENANT
+    OPERATIONAL --> EVENTS
 
     AUTH --> DB
     TENANT --> DB
-    MODULES --> DB
+    PASSPORT_CORE --> DB
+    INTELLIGENCE --> DB
+    OPERATIONAL --> DB
 
     EVENTS --> JOBS
     JOBS --> CACHE
     JOBS --> MSG
     JOBS --> CAL
     JOBS --> DOC
+    JOBS --> SENSOR
 
-    MODULES --> STORAGE
-    MODULES --> EXTERNAL
+    PASSPORT_CORE --> STORAGE
+    OPERATIONAL --> STORAGE
 ```
 
 *This diagram represents the proposed logical architecture. It does not imply that these components have already been implemented.*
@@ -668,12 +867,14 @@ flowchart TB
 
 | Layer | Responsibility |
 |---|---|
-| Client Layer | Web, mobile, and customer-facing interfaces |
-| Application Layer | Request handling and application orchestration |
-| Business Modules | Customer, assets, scheduling, maintenance, and operations |
-| Core Platform | Authentication, authorization, tenant context, and internal events |
-| Data Layer | Persistent data, files, and background processing |
-| Integration Layer | External providers and third-party systems |
+| **Client Layer** | Passport explorer, web, field, and customer-facing interfaces |
+| **Application Layer** | Request handling and application orchestration |
+| **Installation Passport Core** | Identity, graph, evidence, lifecycle, versioning, access |
+| **InstallPass Intelligence** | Analysis, reconciliation, drift detection, impact assessment |
+| **Operational Capabilities** | Customer, scheduling, work orders, maintenance, communication |
+| **Core Platform** | Authentication, authorization, tenant context, and internal events |
+| **Data Layer** | Persistent data, files, and background processing |
+| **Integration Layer** | External providers and third-party systems |
 
 ## Proposed Request Flow
 
@@ -683,7 +884,7 @@ sequenceDiagram
     participant API as Application API
     participant AUTH as Authorization
     participant T as Tenant Context
-    participant M as Business Module
+    participant P as Passport Core
     participant DB as PostgreSQL
 
     U->>API: Submit authenticated request
@@ -691,10 +892,10 @@ sequenceDiagram
     AUTH-->>API: Authorization result
     API->>T: Resolve organization context
     T-->>API: Tenant context
-    API->>M: Execute business operation
-    M->>DB: Tenant-scoped database operation
-    DB-->>M: Result
-    M-->>API: Business response
+    API->>P: Execute passport operation
+    P->>DB: Tenant-scoped database operation
+    DB-->>P: Result
+    P-->>API: Passport response
     API-->>U: Response
 ```
 
@@ -706,87 +907,179 @@ Every request involving tenant-owned data must enforce the appropriate organizat
 
 ### Modular Monolith
 
-Start with a single deployable application containing clearly separated business modules.
-
-Microservices should only be introduced when justified by operational or technical requirements.
+Start with a single deployable application containing clearly separated business modules. Microservices should only be introduced when justified by operational or technical requirements.
 
 ### Domain Separation
 
-Each module should have clearly defined responsibilities and controlled access to other modules.
+Each module has clearly defined responsibilities and controlled access to other modules.
 
 ### Shared Core
 
-Cross-cutting capabilities such as authentication, authorization, tenant resolution, audit logging, and internal events should be managed through explicit interfaces.
+Cross-cutting capabilities such as authentication, authorization, tenant resolution, audit logging, and internal events are managed through explicit interfaces.
 
 ### Data Ownership
 
-Modules should own their business operations and data access rules. Avoid uncontrolled direct access to another module's internal implementation.
+Modules own their business operations and data access rules. Avoid uncontrolled direct access to another module's internal implementation.
 
 ### Asynchronous Processing
 
-Use background jobs for tasks such as reminders, document generation, notifications, and recurring maintenance checks.
+Use background jobs for tasks such as reminders, document generation, notifications, evidence processing, and recurring maintenance checks.
 
 ### Integration Boundaries
 
-External services should be accessed through dedicated adapters rather than being coupled directly to business logic.
+External services are accessed through dedicated adapters rather than being coupled directly to business logic.
 
 ### Progressive Complexity
 
 Introduce advanced capabilities only when their value and operational requirements are demonstrated.
 
+### Avoid Premature Infrastructure
+
+Do not start with a microservices cluster, Kafka, a separate graph database, a complex AI engine, real-time device synchronization, or proprietary IoT infrastructure. PostgreSQL can represent relationships between entities and support recursive queries initially. Only when query pattern complexity demonstrates a real limitation should a specialized graph database be evaluated.
+
 ---
 
 # Data Model Overview
 
-The following conceptual model illustrates the primary business entities and their relationships.
+The conceptual model is built around passport subjects, passports, relationships, evidence, lifecycle events, and state assertions.
+
+## Core Entities
+
+| Entity | Responsibility |
+|---|---|
+| **Organization** | Organization or tenant. |
+| **User** | User identity. |
+| **Membership** | User's link to the organization. |
+| **Location** | Physical location. |
+| **System** | Physical or technical system represented. |
+| **Asset** | Equipment or component. |
+| **Passport** | Persistent digital record. |
+| **PassportVersion** | Passport versions. |
+| **Relationship** | Relationships between systems and components. |
+| **Attribute** | Typed properties. |
+| **Evidence** | Documentary and technical evidence. |
+| **Observation** | Information observed by a source. |
+| **Source** | Origin of information. |
+| **LifecycleEvent** | Event in the system's history. |
+| **StateAssertion** | Assertion about an expected, installed, or observed state. |
+| **ChangeSet** | Set of changes. |
+| **DriftFinding** | Identified divergences. |
+| **ImpactAssessment** | Impact analysis. |
+| **AccessGrant** | Sharing permission. |
+
+## Relationship Diagram
 
 ```mermaid
 erDiagram
     ORGANIZATION ||--o{ USER : employs
-    ORGANIZATION ||--o{ CUSTOMER : manages
-    ORGANIZATION ||--o{ SITE : manages
-    ORGANIZATION ||--o{ ASSET : owns_records
-    ORGANIZATION ||--o{ WORK_ORDER : manages
+    USER ||--o{ MEMBERSHIP : has
+    MEMBERSHIP }o--|| ORGANIZATION : belongs_to
+    ORGANIZATION ||--o{ LOCATION : manages
+    ORGANIZATION ||--o{ PASSPORT_SUBJECT : owns
 
-    CUSTOMER ||--o{ SITE : has
-    SITE ||--o{ INSTALLATION : contains
-    INSTALLATION ||--o{ ASSET : registers
+    PASSPORT_SUBJECT ||--o| SYSTEM : may_be
+    PASSPORT_SUBJECT ||--o| ASSET : may_be
+    PASSPORT_SUBJECT ||--|| PASSPORT : has
 
-    ASSET ||--o{ MAINTENANCE_RECORD : receives
-    ASSET ||--o{ SERVICE_RECORD : has
-    ASSET ||--o{ DOCUMENT : references
+    PASSPORT ||--o{ PASSPORT_VERSION : versions
+    PASSPORT ||--o{ LIFECYCLE_EVENT : records
+    PASSPORT ||--o{ EVIDENCE : references
+    PASSPORT ||--o{ STATE_ASSERTION : holds
 
-    CUSTOMER ||--o{ SUPPORT_REQUEST : creates
-    SUPPORT_REQUEST ||--o{ WORK_ORDER : generates
+    PASSPORT_SUBJECT ||--o{ RELATIONSHIP : source_of
+    PASSPORT_SUBJECT ||--o{ RELATIONSHIP : target_of
 
-    WORK_ORDER }o--|| USER : assigned_to
-    WORK_ORDER }o--o| ASSET : concerns
-    WORK_ORDER }o--o| SITE : performed_at
+    EVIDENCE }o--|| SOURCE : originates_from
+    OBSERVATION }o--|| SOURCE : originates_from
+    OBSERVATION }o--|| PASSPORT_SUBJECT : observes
 
-    USER ||--o{ APPOINTMENT : assigned
-    CUSTOMER ||--o{ APPOINTMENT : schedules
-    SITE ||--o{ APPOINTMENT : hosts
-    WORK_ORDER ||--o{ APPOINTMENT : schedules
+    STATE_ASSERTION ||--o| EVIDENCE : supported_by
+    STATE_ASSERTION ||--o| OBSERVATION : supported_by
+
+    DRIFT_FINDING }o--|| STATE_ASSERTION : compares
+    IMPACT_ASSESSMENT }o--|| DRIFT_FINDING : assesses
+    ACCESS_GRANT }o--|| ORGANIZATION : granted_by
+    ACCESS_GRANT }o--|| ORGANIZATION : granted_to
 ```
 
-This is a conceptual domain model. Exact cardinalities, ownership rules, table structure, and database constraints must be defined during implementation.
+## Illustrative Conceptual Schema
 
-### Core Entities
+The following is a simplified conceptual schema, not production migrations.
 
-| Entity | Responsibility |
-|---|---|
-| Organization | Business tenant |
-| User | Platform or company user |
-| Customer | Customer profile |
-| Site | Physical service location |
-| Installation | Installation record |
-| Asset | Registered equipment |
-| WorkOrder | Technical service task |
-| Appointment | Scheduled service activity |
-| MaintenanceRecord | Maintenance history |
-| SupportRequest | Customer support request |
-| Document | Technical file or attachment |
-| ServiceRecord | Completed service record |
+```sql
+-- Simplified conceptual schema, not production migrations.
+
+CREATE TABLE organizations (
+    id UUID PRIMARY KEY,
+    name TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE passport_subjects (
+    id UUID PRIMARY KEY,
+    tenant_id UUID NOT NULL REFERENCES organizations(id),
+    subject_type TEXT NOT NULL,
+    external_identifier TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (tenant_id, id)
+);
+
+CREATE TABLE systems (
+    subject_id UUID PRIMARY KEY REFERENCES passport_subjects(id),
+    system_type TEXT NOT NULL,
+    name TEXT NOT NULL
+);
+
+CREATE TABLE assets (
+    subject_id UUID PRIMARY KEY REFERENCES passport_subjects(id),
+    manufacturer TEXT,
+    model TEXT,
+    serial_number TEXT,
+    asset_type TEXT NOT NULL
+);
+
+CREATE TABLE passports (
+    id UUID PRIMARY KEY,
+    subject_id UUID NOT NULL UNIQUE
+        REFERENCES passport_subjects(id),
+    passport_code TEXT NOT NULL UNIQUE,
+    status TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE passport_versions (
+    id UUID PRIMARY KEY,
+    passport_id UUID NOT NULL REFERENCES passports(id),
+    version_number INTEGER NOT NULL,
+    snapshot JSONB NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (passport_id, version_number)
+);
+
+CREATE TABLE system_relationships (
+    id UUID PRIMARY KEY,
+    tenant_id UUID NOT NULL REFERENCES organizations(id),
+    source_subject_id UUID NOT NULL REFERENCES passport_subjects(id),
+    target_subject_id UUID NOT NULL REFERENCES passport_subjects(id),
+    relationship_type TEXT NOT NULL,
+    valid_from TIMESTAMPTZ,
+    valid_to TIMESTAMPTZ,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE lifecycle_events (
+    id UUID PRIMARY KEY,
+    tenant_id UUID NOT NULL REFERENCES organizations(id),
+    passport_id UUID NOT NULL REFERENCES passports(id),
+    event_type TEXT NOT NULL,
+    recorded_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    actor_id UUID,
+    source_id UUID,
+    payload JSONB NOT NULL DEFAULT '{}'::jsonb
+);
+```
+
+This is an illustrative skeleton, not a production-ready schema. Constraints to prevent unauthorized cross-tenant relationships, indexes, version control, event immutability, temporal relationship rules, and concurrency mechanisms must still be added.
 
 ---
 
@@ -794,7 +1087,7 @@ This is a conceptual domain model. Exact cardinalities, ownership rules, table s
 
 InstallPass is intended to operate as a multi-tenant SaaS platform.
 
-Each subscribing company will have its own organizational environment, users, customer records, installations, equipment, and operational information.
+Each subscribing organization has its own organizational environment, users, customers, installations, equipment, passports, and operational information.
 
 ## Tenant Isolation Model
 
@@ -807,13 +1100,13 @@ flowchart TB
     APP --> TC["Tenant C"]
 
     TA --> UA["Users and Permissions"]
-    TA --> DA["Customers, Assets and Services"]
+    TA --> DA["Passports, Evidence and Operations"]
 
     TB --> UB["Users and Permissions"]
-    TB --> DB["Customers, Assets and Services"]
+    TB --> DB["Passports, Evidence and Operations"]
 
     TC --> UC["Users and Permissions"]
-    TC --> DC["Customers, Assets and Services"]
+    TC --> DC["Passports, Evidence and Operations"]
 
     DA --> ISO["Tenant-Aware Data Access"]
     DB --> ISO
@@ -822,7 +1115,25 @@ flowchart TB
 
 Each tenant must operate within its authorized data boundary.
 
-### Planned Capabilities
+## Passport Sharing Between Organizations
+
+A distinctive requirement: passports may be shared across organizations through explicit access grants, without merging tenant data boundaries.
+
+```mermaid
+flowchart LR
+    OWNER["Owner Organization<br/>(passport custodian)"]
+    PROVIDER["Service Provider<br/>Organization"]
+    GRANT["AccessGrant<br/>scope, rights, expiration"]
+
+    OWNER -- "grants access" --> GRANT
+    GRANT -- "authorizes" --> PROVIDER
+    PROVIDER -- "records changes / evidence" --> PASSPORT[("Installation Passport")]
+    OWNER -- "controls" --> PASSPORT
+```
+
+Data recorded by one organization does not automatically become universal truth. The system must distinguish who declared, who observed, who validated, and who is authorized to change each piece of information.
+
+## Planned Capabilities
 
 - Company registration.
 - Organization workspaces.
@@ -834,17 +1145,7 @@ Each tenant must operate within its authorized data boundary.
 - Usage limits.
 - Tenant-specific integrations.
 - Tenant-scoped reporting.
-
-### Potential Architectural Foundation
-
-Tenentis-OS, another K3V Labs project, is being considered as a potential foundation for tenant-aware data access and authorization.
-
-Its components must be independently verified and adapted before being used with real customer information.
-
-PostgreSQL Row-Level Security may be used as an additional data isolation mechanism, supported by application authorization and adversarial cross-tenant tests.
-
-RLS alone must not be treated as a guarantee of absolute isolation.
-
+- Explicit cross-organization passport access grants.
 ---
 
 # User Roles and Permissions
@@ -853,12 +1154,13 @@ Potential organizational roles include:
 
 | Role | Responsibilities |
 |---|---|
-| Organization Owner | Company settings, subscriptions, and administrative control |
-| Administrator | User management and operational configuration |
-| Operations Manager | Scheduling, assignments, and operational supervision |
-| Technician | Assigned installations, work orders, and technical records |
-| Customer Support | Customer profiles, support requests, and communication |
-| Customer | Restricted access to their own service information |
+| Organization Owner | Company settings, subscriptions, and administrative control. |
+| Administrator | User management and operational configuration. |
+| Operations Manager | Scheduling, assignments, and operational supervision. |
+| Technician | Assigned installations, work orders, and technical records. |
+| Customer Support | Customer profiles, support requests, and communication. |
+| Passport Custodian | Authority over passport identity, versions, and access grants. |
+| Customer | Restricted access to their own service and passport information. |
 
 The authorization model should be permission-based rather than relying exclusively on fixed role names.
 
@@ -872,33 +1174,44 @@ The final technology stack will be selected according to implementation requirem
 
 | Layer | Proposed Technologies or Approach |
 |---|---|
-| Frontend | TypeScript-based web application |
-| User Interface | React / Next.js |
-| Backend | Go or TypeScript-based application services |
+| Frontend | TypeScript + React / Next.js |
+| Backend | Go or TypeScript |
 | Database | PostgreSQL |
-| Authentication | Secure authentication and authorization layer |
-| Multi-Tenancy | Tenant-aware access control and PostgreSQL RLS |
-| Object Storage | S3-compatible storage |
-| Background Jobs | Queue-based asynchronous processing |
-| API Communication | REST APIs |
+| Graph Model | Relational graph initially |
+| Object Storage | S3-compatible |
+| Event Processing | Transactional outbox + background workers |
+| API | REST, with possibility of GraphQL later |
 | Real-Time Updates | WebSockets where required |
+| Authentication | Secure identity provider + authorization |
+| Multi-Tenancy | Tenant context + PostgreSQL RLS |
 | Containerization | Docker |
 | Deployment | Cloud infrastructure and container-based deployment |
-| Monitoring | Structured logs, metrics, and application monitoring |
+| Observability | Structured logs, metrics, and traces |
 
 The exact stack remains subject to technical evaluation.
+
+## What to Avoid Initially
+
+- Microservices cluster.
+- Kafka.
+- Separate graph database.
+- Complex AI engine.
+- Real-time device synchronization.
+- Proprietary IoT infrastructure.
+
+PostgreSQL can represent relationships between entities and support recursive queries initially. Only when query pattern complexity demonstrates a real limitation should a specialized graph database be evaluated.
 
 ## Potential K3V Labs Integrations
 
 | Project | Potential Contribution |
 |---|---|
-| Tenentis-OS | Multi-tenant architecture and authorization foundations |
-| KoreAI | Future AI-assisted technical documentation and support |
-| LatticeSync | Possible offline-first synchronization |
-| Pulse-Ops | Operational monitoring concepts |
-| Amphi | Infrastructure monitoring concepts |
+| Tenentis-OS | Multi-tenant isolation and authorization foundations |
+| KoreAI | Contextual interpretation, documentation, and queries |
+| LatticeSync | Future offline data synchronization |
+| Pulse-Ops | Observability of the InstallPass service |
+| Amphi | Monitoring of the infrastructure that runs the platform |
 
-These are possible integrations, not existing dependencies.
+These projects would be optional dependencies, not requirements for InstallPass to function.
 
 No component should be treated as production-ready or directly reusable until its implementation, tests, security properties, dependencies, and licensing have been reviewed.
 
@@ -906,15 +1219,16 @@ No component should be treated as production-ready or directly reusable until it
 
 # Security and Data Protection
 
-InstallPass will handle sensitive business and customer information, including property details, service history, technical documentation, photographs, and information about installed equipment.
+InstallPass handles sensitive business and infrastructure information, including property details, service history, technical documentation, photographs, equipment configurations, and evidence about installed systems.
 
 Security must therefore be considered a fundamental architectural requirement.
 
-### Planned Security Principles
+## Planned Security Principles
 
 - Tenant-aware access control.
 - Role-based permissions.
 - Explicit authorization checks.
+- Explicit cross-organization access grants.
 - Secure authentication.
 - Protected API endpoints.
 - Input validation.
@@ -926,7 +1240,7 @@ Security must therefore be considered a fundamental architectural requirement.
 - Secure handling of third-party credentials.
 - Database backups and recovery procedures.
 
-### Tenant Isolation
+## Tenant Isolation
 
 The implementation must account for:
 
@@ -937,26 +1251,31 @@ The implementation must account for:
 - Administrative operations.
 - Database migrations.
 - Cross-tenant access attempts.
+- Cross-organization passport grants.
 
-Dedicated automated tests will be required to verify tenant boundaries.
+Dedicated automated tests are required to verify tenant boundaries.
 
-### Customer-Facing Records
+## Passport Governance
+
+In a shared environment, information recorded by one organization must not automatically become universal truth. The system must distinguish who declared, who observed, who validated, and who is authorized to alter each piece of information.
+
+## Customer-Facing Records
 
 Public QR Code pages and customer portals must expose only approved information.
 
 Sensitive property information, internal notes, technical credentials, private documents, and restricted records must not be publicly accessible.
 
-### Privacy
+## Privacy
 
-The product will be designed with applicable data protection requirements in mind, including Brazil's LGPD where relevant and other regulations according to the markets served.
+The product is designed with applicable data protection requirements in mind, including Brazil's LGPD where relevant and other regulations according to the markets served.
 
-Data retention, deletion, access requests, and customer data processing responsibilities will need to be defined before commercial deployment.
+Data retention, deletion, access requests, and customer data processing responsibilities must be defined before commercial deployment.
 
 ---
 
 # External Integrations
 
-InstallPass may integrate with external services to extend its operational capabilities.
+InstallPass may integrate with external services to extend its operational and evidence capabilities.
 
 | Category | Potential Integration |
 |---|---|
@@ -969,11 +1288,29 @@ InstallPass may integrate with external services to extend its operational capab
 | Authentication | External identity providers |
 | Automation | Webhooks and third-party APIs |
 | Equipment | Manufacturer APIs where available |
+| Sensors | Telemetry and monitoring sources |
 | Spatial Models | Supported 2D and 3D file formats |
+| Standards | Asset Administration Shell and Brick Schema references |
 
-Integrations will be introduced according to actual customer requirements, technical feasibility, provider policies, and operational value.
+Integrations are introduced according to actual customer requirements, technical feasibility, provider policies, and operational value.
 
-The platform will not assume that every equipment manufacturer provides an accessible or compatible API.
+The platform does not assume that every equipment manufacturer provides an accessible or compatible API.
+
+---
+
+## Where Differentiation Must Emerge
+
+Differentiation must arise from a specific combination of capabilities and their implementation:
+
+1. **Universal System Representation** — vendor-independent description of physical, logical, and digital entities, their properties, and their relationships.
+2. **Evidence-Based State Intelligence** — origin, time, observation method, evidence, and confidence associated with data.
+3. **Temporal Infrastructure Graph** — reconstruct composition and relationships at any point in time.
+4. **Cross-System Change Intelligence** — identify divergences, propagate impacts through dependencies, and explain affected components.
+5. **Vendor-Neutral Interoperability** — normalize and correlate data from different sources through open interfaces, without requiring system replacement.
+
+The advantage is not in the graph alone, but in the quality of information, the ability to update it, the history, the interoperability, and the precision of the analyses.
+
+InstallPass should not initially compete with Bentley, IBM, or industrial digital twin platforms across their full breadth. It must discover its own space: making the digital passport of infrastructure simple to create, reliable to maintain, easy to transfer, and powerful to query.
 
 ---
 
@@ -981,39 +1318,33 @@ The platform will not assume that every equipment manufacturer provides an acces
 
 InstallPass is intended to follow a B2B subscription-based SaaS model.
 
-Companies will subscribe to the platform to manage operational activities and access its modules.
+Organizations subscribe to the platform to manage passport identity, evidence, lifecycle, operational activities, and intelligence.
 
-### Potential Subscription Structure
+## Potential Subscription Structure
 
-| Plan | Intended Audience | Potential Capabilities |
-|---|---|---|
-| Starter | Small technical service businesses | Customers, assets, installations, and basic scheduling |
-| Professional | Growing service companies | Team management, maintenance, work orders, and customer portal |
-| Business | Larger operational teams | Advanced permissions, multiple locations, reporting, and integrations |
+| Revenue | Model |
+|---|---|
+| Platform Subscription | Subscription per organization. |
+| Passport Capacity | Limits by number of active passports or operational capacity. |
+| Intelligence Modules | Advanced analysis capabilities. |
+| Integration Packages | Specialized connectors and integrations. |
+| Enterprise | Permissions, governance, deployment, and advanced support. |
 
-These are proposed subscription tiers, not finalized commercial packages.
+A combination of base subscription and usage-based limits may be evaluated.
 
-### Potential Pricing Dimensions
-
-- Number of active technicians.
-- Number of managed assets.
-- Number of business locations.
-- Available modules.
-- Storage consumption.
-- Integration requirements.
-- Advanced operational capabilities.
-
-A combination of a base subscription and usage-based limits may be evaluated.
-
-### Additional Revenue Opportunities
+## Additional Revenue Opportunities
 
 - Initial setup and onboarding.
 - Data migration.
-- Custom integrations.
+- Custom connectors and integrations.
 - Advanced reporting configurations.
 - Additional storage.
 - Enterprise support.
 - Specialized deployment arrangements.
+
+## Pricing Considerations
+
+The value may grow with the amount of documented infrastructure and with the complexity of the operation. However, pricing should not be based simply on passport quantity without considering the effective cost of storage, processing, and integration.
 
 ---
 
@@ -1021,73 +1352,79 @@ A combination of a base subscription and usage-based limits may be evaluated.
 
 The development roadmap is organized into progressive stages.
 
-Features will be introduced according to technical readiness, customer validation, and demonstrated operational value.
+Features are introduced according to technical readiness, customer validation, and demonstrated operational value.
 
-## Phase 1 — Foundation and Discovery
+The passport must be built before intelligence. An AI layer cannot be expected to understand infrastructure without a reliable model to support it.
 
-- Define core application domains.
-- Research target industries.
-- Interview potential customers.
-- Map existing operational workflows.
-- Define customer, site, asset, and installation data models.
-- Evaluate the Tenentis-OS foundation.
-- Establish initial architecture.
-- Define security requirements.
+## Phase 1 — Passport Core
 
-## Phase 2 — Core MVP
+- Identity Registry.
+- System and Asset entities.
+- Passport creation.
+- Persistent identifiers.
+- Basic System Graph.
+- Lifecycle timeline.
+- Document and evidence records.
+- Organization access.
 
-- Organization registration.
-- Authentication and authorization.
-- Customer management.
-- Site management.
-- Asset registration.
-- Installation records.
-- Equipment documentation.
-- Basic QR Code identification.
-- Basic technician management.
-- Service scheduling.
-- Work orders.
-- Initial maintenance records.
+**Result:** An infrastructure can receive its first Installation Passport.
 
-## Phase 3 — Operational Expansion
+## Phase 2 — Installation Intelligence
 
-- Preventive maintenance.
-- Advanced service history.
-- Warranty tracking.
-- Customer activity timeline.
-- Support request management.
-- Customer portal.
-- Notifications and reminders.
-- Operational reports.
-- Improved technician workflows.
+- As-Designed representation.
+- As-Installed representation.
+- Commissioning workflow.
+- Evidence validation.
+- Passport versioning.
+- Secure handover.
+- QR resolution.
 
-## Phase 4 — Communication and Automation
+**Result:** An installation can be documented and delivered with a structured digital identity.
 
-- Official messaging integrations.
-- Appointment confirmations.
-- Customer follow-up workflows.
-- Service notifications.
-- Workflow automation.
-- Advanced scheduling capabilities.
+## Phase 3 — Temporal Intelligence
 
-## Phase 5 — Spatial Visualization
+- Event ledger.
+- State assertions.
+- Observations.
+- Version comparisons.
+- Historical reconstruction.
+- Data provenance.
+- State reconciliation.
 
-- Interactive 2D floor plans.
-- Room and floor organization.
-- Equipment positioning.
-- Asset markers.
-- 3D model visualization.
-- Spatial connections to asset records.
+**Result:** InstallPass can distinguish infrastructure history from its currently known state.
 
-## Phase 6 — Advanced Capabilities
+## Phase 4 — Infrastructure Intelligence
 
-- AI-assisted documentation.
-- Technical manual analysis.
-- Intelligent search.
-- Equipment-related recommendations.
-- Advanced analytics.
-- Potential digital twin integrations.
-- Additional industry-specific configurations.
+- Dependency analysis.
+- Configuration drift detection.
+- Change identification.
+- Impact analysis.
+- Relationship validation.
+- Rule-based diagnostics.
+
+**Result:** The platform begins to identify problems and consequences of changes.
+
+## Phase 5 — Universal Connectivity
+
+- API ecosystem.
+- Connectors.
+- Configuration imports.
+- Sensor integrations.
+- External platform synchronization.
+- Cross-organization passport exchange.
+
+**Result:** Multiple sources can contribute to the knowledge of the same infrastructure through authorization.
+
+## Phase 6 — Intelligent Infrastructure
+
+- Context-aware AI.
+- Natural language querying.
+- Technical document understanding.
+- Diagnostic explanations.
+- Predictive analytics.
+- Advanced infrastructure reasoning.
+
+**Result:** The passport becomes the foundation of an operational intelligence platform.
 
 The roadmap is a product direction, not a guarantee that every capability will be implemented.
 
@@ -1095,28 +1432,47 @@ The roadmap is a product direction, not a guarantee that every capability will b
 
 # MVP Scope
 
-The first version should focus on a limited number of interconnected workflows.
+The first version should do one thing exceptionally well: **create and maintain an Installation Passport.**
 
 The purpose is to establish a usable foundation without overengineering the application.
 
-### Core MVP Features
+## Core MVP Features
 
 | Module | MVP Capability |
 |---|---|
 | Organization | Company workspace |
 | Authentication | User authentication |
 | Authorization | Initial role and permission model |
-| Customers | Customer registration and profiles |
-| Sites | Customer properties and service locations |
-| Assets | Equipment registration |
-| Installations | Installation records and documentation |
-| QR Codes | Asset or installation identification |
-| Scheduling | Basic calendar and technician assignment |
-| Work Orders | Service request and task tracking |
-| Maintenance | Basic maintenance history |
-| Documentation | Photos and technical documents |
+| Identity | Persistent passport identifiers |
+| Passport | Passport creation and basic lifecycle |
+| Systems and Assets | System and component registration |
+| Graph | Basic relationships and dependencies |
+| Evidence | Documents, photos, and technical records |
+| Versions | Initial passport versioning |
+| Lifecycle | Basic event timeline |
+| QR Codes | Passport or installation identification |
+| Handover | Authorized access sharing between organizations |
+| Operations | Basic customer, site, scheduling, and work order support |
 
-### Explicitly Outside the Initial MVP
+## Initial Validation Scenario
+
+A technical service organization should be able to:
+
+1. Create its company workspace.
+2. Create an infrastructure in InstallPass.
+3. Register the system and its components.
+4. Establish connections and dependencies.
+5. Attach documentation and evidence.
+6. Record the planned and installed configuration.
+7. Generate the passport.
+8. Share authorized access with another provider.
+9. That provider records a change.
+10. The history is updated without erasing the past.
+11. The platform can reconstruct how the infrastructure evolved.
+
+This flow does not require InstallPass to have advanced AI, automatic device discovery, or 3D visualization. But it already delivers the essence of the product.
+
+## Explicitly Outside the Initial MVP
 
 - Advanced 3D visualization.
 - Digital twin integrations.
@@ -1129,34 +1485,55 @@ The purpose is to establish a usable foundation without overengineering the appl
 - Advanced IoT integrations.
 - Fully automated technician dispatch.
 
-These capabilities may be considered after the core workflows have been implemented and validated.
+These capabilities may be considered after the core passport workflows have been implemented and validated.
 
-### Initial Validation Scenario
+---
 
-A technical service company should be able to:
+# Product Intelligence Metrics
 
-1. Create its company workspace.
-2. Register a customer.
-3. Register a property or service location.
-4. Add equipment to that location.
-5. Record an installation.
-6. Generate a QR Code.
-7. Schedule a technician visit.
-8. Create and assign a work order.
-9. Record the completed service.
-10. Access the complete installation and service history.
+InstallPass should be evaluated by metrics aligned with its thesis, not only by registered users and completed work orders.
 
-This workflow will serve as an initial demonstration of the product's operational value.
+| Metric | Question |
+|---|---|
+| **Passport Completeness** | How much of the structure, attributes, and relevant evidence is documented? |
+| **Infrastructure Traceability** | How long does it take to identify the components and dependencies of a system? |
+| **State Accuracy** | What proportion of information is confirmed, divergent, outdated, or unknown? |
+| **Change Intelligence** | How much time does the platform save in identifying and evaluating changes? |
+| **Passport Continuity** | How many passports continue to be updated by different authorized parties? |
+| **Evidence Coverage** | How many important pieces of information have traceable sources and evidence? |
+
+These metrics also help avoid a trap: creating a platform with many records but without truly reliable knowledge about the infrastructure.
+
+---
+
+# Primary Risks
+
+The new direction is more interesting but also technically harder.
+
+| Risk | Architectural Response |
+|---|---|
+| Incomplete data | Provenance and confidence classification. |
+| Duplicate identities | Identity resolution and external identifiers. |
+| Contradictory sources | Versioning and reconciliation. |
+| Outdated information | Observation dates and freshness indicators. |
+| Heterogeneous integrations | Canonical data model and adapters. |
+| Cross-organization leakage | Tenant isolation and explicit grants. |
+| Incorrect intelligence | Explainable analyses and traceable evidence. |
+| Complex universal model | Small core and versioned extensions. |
+
+An additional issue is passport governance. In a shared environment, information recorded by one company must not automatically become universal truth. The system must distinguish who declared, who observed, who validated, and who has authorization to alter each piece of information.
+
+This is especially important when InstallPass begins to operate between independent organizations.
 
 ---
 
 # Development Principles
 
-InstallPass will follow a practical engineering approach.
+InstallPass follows a practical engineering approach.
 
 ### Start with Real Problems
 
-Development decisions should be driven by documented customer problems rather than feature accumulation.
+Development decisions are driven by documented customer problems rather than feature accumulation.
 
 ### Prefer Simplicity
 
@@ -1164,23 +1541,31 @@ A modular application is preferred over distributed microservices during the ini
 
 ### Design for Reusability
 
-Shared capabilities should have clear interfaces, documented responsibilities, and verified implementations.
+Shared capabilities have clear interfaces, documented responsibilities, and verified implementations.
 
 ### Security by Design
 
-Tenant isolation, authorization, privacy, and secure data handling must be addressed from the beginning.
+Tenant isolation, authorization, privacy, and secure data handling are addressed from the beginning.
 
 ### Build Incrementally
 
-Each development phase should produce a testable and useful result.
+Each development phase produces a testable and useful result.
 
 ### Validate Before Expanding
 
-New industry verticals, advanced features, and external integrations should be introduced based on actual demand.
+New industry verticals, advanced features, and external integrations are introduced based on actual demand.
 
 ### Document What Exists
 
 Documentation must distinguish implemented functionality from planned capabilities and experimental features.
+
+### Preserve History
+
+The platform must not erase the past. Changes produce new versions and new events, not silent overwrites.
+
+### Distinguish Knowledge from Assumption
+
+The passport must preserve what is declared, what is observed, what is validated, and what is unknown.
 
 ---
 
@@ -1195,9 +1580,9 @@ Documentation must distinguish implemented functionality from planned capabiliti
 
 **Current Status: Concept / Planning**
 
-InstallPass is currently being defined as a field service and asset lifecycle management SaaS platform.
+InstallPass is currently being defined as a universal installation passport and infrastructure intelligence SaaS platform.
 
-The product direction, target industries, core modules, architectural concepts, and initial development scope have been outlined.
+The product direction, target environments, passport model, architectural concepts, and initial development scope have been outlined.
 
 The features described in this document represent the proposed product vision and must not be interpreted as completed or production-ready functionality.
 
@@ -1205,10 +1590,12 @@ The features described in this document represent the proposed product vision an
 |---|---|
 | Product Concept | Defined |
 | Product Positioning | Defined |
-| Initial Target Industries | Under Evaluation |
+| Passport Core Concept | Defined |
+| Initial Domain Profiles | Under Evaluation |
 | Core Modules | Planned |
 | System Architecture | Proposed |
 | Multi-Tenant Implementation | Not Yet Verified |
+| Passport Sharing / Access Grants | Planned |
 | MVP Implementation | Not Yet Available |
 | 2D Visualization | Planned |
 | 3D Visualization | Future Exploration |
@@ -1217,62 +1604,6 @@ The features described in this document represent the proposed product vision an
 | Production Deployment | Not Available |
 
 The project status will be updated as implementation and validation progress.
-
----
-
-# Future Possibilities
-
-Beyond its initial functionality, InstallPass may evolve into a broader operational platform.
-
-Potential directions include:
-
-- Industry-specific templates.
-- Configurable installation workflows.
-- Advanced equipment documentation.
-- Customer self-service.
-- Multi-location management.
-- Advanced analytics.
-- Equipment manufacturer integrations.
-- IoT monitoring integrations.
-- 3D spatial environments.
-- Digital twin capabilities.
-- AI-assisted technical support.
-- Intelligent operational recommendations.
-- Advanced maintenance analytics.
-
-These possibilities will be evaluated according to customer needs and technical feasibility.
-
-The goal is not to implement every possible feature, but to build a platform that can evolve alongside the businesses using it.
-
----
-
-# K3V Labs Ecosystem
-
-InstallPass is part of K3V Labs, an independent software development initiative focused on software engineering, infrastructure, automation, AI engineering, and specialized software products.
-
-Several K3V Labs projects may eventually contribute components or engineering knowledge to InstallPass.
-
-| Project | Relationship |
-|---|---|
-| Tenentis-OS | Potential multi-tenant foundation |
-| KoreAI | Potential AI-assisted documentation and support |
-| LatticeSync | Potential offline-first synchronization |
-| Pulse-Ops | Operational monitoring concepts |
-| Amphi | Infrastructure monitoring concepts |
-
-These relationships are exploratory and do not imply that the projects are already integrated.
-
----
-
-# Contributing
-
-InstallPass is being developed under K3V Labs.
-
-During the early development stages, architecture, repository organization, contribution guidelines, and development workflows may evolve.
-
-Contributions and technical discussions may be considered as the project becomes more mature.
-
-Before contributing, please review the project's documentation and development status.
 
 ---
 
@@ -1290,4 +1621,4 @@ K3V Labs is an independent software initiative focused on engineering, infrastru
 
 The initiative explores practical engineering solutions through independent development, research, and experimentation.
 
-**InstallPass — Bringing installations, assets, and field operations together.**
+**InstallPass — Every installation. One living passport.**
