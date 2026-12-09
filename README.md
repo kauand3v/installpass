@@ -17,6 +17,11 @@
   A multi-tenant SaaS platform that creates and maintains evidence-backed digital representations of physical systems, connecting their assets, relationships, configurations, dependencies, changes and operational history throughout their lifecycle.
 </p>
 
+<!-- Placeholder for your generated UI Mockup. Change the path if your image is stored elsewhere. -->
+<div align="center">
+  <img src="https://raw.githubusercontent.com/kauand3v/installpass/main/installpass-mockup.png" alt="InstallPass Dashboard UI" width="100%" style="border-radius: 8px; border: 1px solid #333;" />
+</div>
+
 ---
 
 ## Table of Contents
@@ -56,7 +61,7 @@
 
 ---
 
-# Overview
+## Overview
 
 InstallPass is a proposed B2B SaaS platform built around a single fundamental concept: **every installed system receives a persistent digital passport** that connects its identity, components, evidence, state, dependencies and lifecycle history.
 
@@ -70,11 +75,11 @@ The result is infrastructure that exists physically, but whose operational conte
 
 InstallPass aims to resolve this by creating an intelligence layer that connects these sources and transforms their data into a coherent operational representation — one that distinguishes what is declared from what is evidenced, what was planned from what was installed, and what is currently known from what is merely assumed.
 
-## The Fundamental Proposal
+### The Fundamental Proposal
 
 > InstallPass is a universal installation passport and infrastructure intelligence platform that creates and maintains evidence-backed digital representations of physical systems, connecting their assets, relationships, configurations, dependencies, changes and operational history throughout their lifecycle.
 
-## What InstallPass Must Be Able To Do
+### What InstallPass Must Be Able To Do
 
 | Capability | Description |
 |---|---|
@@ -87,7 +92,7 @@ InstallPass aims to resolve this by creating an intelligence layer that connects
 
 An important distinction: InstallPass does not need to directly control all physical infrastructure. Initially, it needs to understand it through authorized and reliable data. This enables a universal architecture that does not depend on a specific manufacturer, protocol, or industry.
 
-## Product Positioning
+### Product Positioning
 
 **InstallPass — Universal Installation Passport & Infrastructure Intelligence Platform**
 
@@ -99,7 +104,7 @@ The central idea is to create a persistent operational identity for every instal
 
 ---
 
-# The Problem
+## The Problem
 
 Organizations that work with physical infrastructure face a transversal problem:
 
@@ -128,19 +133,19 @@ InstallPass aims to bring these fragmented sources into one coherent, evidence-b
 
 ---
 
-# Vision and Mission
+## Vision and Mission
 
-## Vision
+### Vision
 
 Build a platform that connects every stage of physical infrastructure operations — from design and installation through maintenance, change, and eventual decommissioning — around a persistent digital passport that survives changes in equipment, vendors, and responsible organizations.
 
 The long-term vision is to provide organizations with a centralized, evidence-backed digital record of their physical systems, their components, their relationships, and their operational history.
 
-## Mission
+### Mission
 
 Create and maintain evidence-backed digital representations of physical systems, connecting their assets, relationships, configurations, dependencies, changes, and operational history throughout their lifecycle.
 
-## Core Principles
+### Core Principles
 
 - **Persistent Identity:** Every installed system has a digital identity that does not change when components, vendors, or owners change.
 - **Evidence over Assumption:** The platform distinguishes declared, observed, validated, and unknown information.
@@ -153,7 +158,7 @@ Create and maintain evidence-backed digital representations of physical systems,
 
 ---
 
-# The Installation Passport
+## The Installation Passport
 
 The central entity of InstallPass is the **Installation Passport**.
 
@@ -170,7 +175,7 @@ Each passport has six fundamental dimensions:
 | **State** | Expected, implemented, and currently observed state, with confidence indicators. |
 | **Intelligence** | Analysis of dependencies, divergences, changes, and operational impact. |
 
-## The Meaning of the Name
+### The Meaning of the Name
 
 **Install — Installation Identity**
 
@@ -182,7 +187,7 @@ Represents the digital identity that accompanies this system throughout its life
 
 The name is not just a brand. It describes the fundamental unit of the product.
 
-## Practical Example
+### Practical Example
 
 A solar plant receives an Installation Passport. Its passport identifies the installation and organizes:
 
@@ -203,7 +208,7 @@ The same concept works for a building, a telecommunications network, or a produc
 
 ---
 
-# Five Core Pillars
+## Five Core Pillars
 
 InstallPass differentiates itself not through the quantity of features, but through the way it maintains the digital identity of infrastructure.
 
@@ -221,7 +226,7 @@ The advantage will not be in the graph alone, but in the quality of information,
 
 ---
 
-# What Makes the Passport Different
+## What Makes the Passport Different
 
 The distinction is in the continuity and reliability of information.
 
@@ -250,7 +255,7 @@ InstallPass must preserve these differences. This allows it to produce something
 
 ---
 
-# Passport Continuity
+## Passport Continuity
 
 This is where the name gains even more strength.
 
@@ -285,7 +290,7 @@ There is no need for blockchain or NFTs. Persistent identifiers, access control,
 
 ---
 
-# State Model
+## State Model
 
 InstallPass does not create only a `status` field saying the system is operational. It must distinguish:
 
@@ -298,7 +303,7 @@ InstallPass does not create only a `status` field saying the system is operation
 
 Each important property must have its own provenance. For example, the system may know that equipment was installed through a report, but may not have evidence that it is still functioning today. This must appear as a limitation of knowledge, not as a false indication that the equipment is operational.
 
-## State Flow
+### State Flow
 
 ```mermaid
 flowchart LR
@@ -316,7 +321,7 @@ flowchart LR
 
 ---
 
-# Target Industries and Domain Profiles
+## Target Industries and Domain Profiles
 
 InstallPass is designed with a universal architecture but a progressive go-to-market.
 
@@ -327,7 +332,7 @@ InstallPass is designed with a universal architecture but a progressive go-to-ma
 
 The platform does not create one product for residential automation, another for industry, and another for buildings. It creates a core capable of representing all these environments.
 
-## Universal Infrastructure Model
+### Universal Infrastructure Model
 
 ```mermaid
 flowchart TB
@@ -359,7 +364,7 @@ flowchart TB
 
 The same conceptual model should represent a camera, a transformer, a turbine, a server, a hydraulic pump, or a complete HVAC system. What changes is their typing, their properties, and their specific behaviors. What remains is the ability to identify entities, relate them, observe their states, and record their evolution.
 
-## How to Preserve Universality
+### How to Preserve Universality
 
 Four rules are established:
 
@@ -370,7 +375,7 @@ Four rules are established:
 
 Standards such as Asset Administration Shell and Brick Schema may serve as references for interoperability and semantic modeling. Their compatibility should be studied before defining a proprietary schema. InstallPass should not attempt to invent a new universal data standard alone.
 
-## Initial Validation Contexts
+### Initial Validation Contexts
 
 Although the architecture is universal, three distinct contexts should be validated initially:
 
@@ -386,7 +391,7 @@ This is a way to test whether universality truly exists.
 
 ---
 
-# Product Structure
+## Product Structure
 
 InstallPass is organized around the passport as its central unit, supported by interconnected operational domains.
 
@@ -403,13 +408,13 @@ The commercial interface would be built around passports, and operational tools 
 
 ---
 
-# Core Modules
+## Core Modules
 
-## 1. InstallPass Identity
+### 1. InstallPass Identity
 
 Persistent identity for systems and installed assets.
 
-### Planned Capabilities
+#### Planned Capabilities
 
 - Persistent InstallPass identifiers.
 - System and asset identity registry.
@@ -429,11 +434,11 @@ IP-AST-41B8D2
 IP-AST-91C7F4
 ```
 
-## 2. InstallPass Graph
+### 2. InstallPass Graph
 
 The connected representation of infrastructure.
 
-### Planned Relationship Types
+#### Planned Relationship Types
 
 ```text
 CONTAINS
@@ -449,11 +454,11 @@ PART_OF
 
 These relationships must be typed and carry temporal context when necessary. A connection may have been valid during a period and then removed. The history must not disappear.
 
-## 3. InstallPass Evidence
+### 3. InstallPass Evidence
 
 Responsible for preserving information sources.
 
-### Evidence Types
+#### Evidence Types
 
 - Photographs.
 - Engineering files.
@@ -466,7 +471,7 @@ Responsible for preserving information sources.
 
 Each piece of evidence must have origin, record time, author or responsible connector, relationship to the passport, and reliability classification.
 
-## 4. InstallPass Lifecycle
+### 4. InstallPass Lifecycle
 
 A structured timeline of events such as:
 
@@ -484,7 +489,7 @@ SYSTEM_DECOMMISSIONED
 
 An immutable event ledger is used for history, with updated projections for fast queries. Full event sourcing is not mandatory. The goal is to preserve history, not to increase complexity unnecessarily.
 
-## 5. InstallPass Versioning
+### 5. InstallPass Versioning
 
 Compares different versions of the infrastructure.
 
@@ -498,7 +503,7 @@ For example:
 
 The platform can reconstruct a historical version without losing the current representation.
 
-## 6. InstallPass Intelligence
+### 6. InstallPass Intelligence
 
 Advanced capabilities built on top of structured data, history, relationships, and evidence:
 
@@ -513,11 +518,11 @@ Advanced capabilities built on top of structured data, history, relationships, a
 
 Intelligence starts with deterministic rules and structured queries over the data. AI is added as a layer of interpretation, extraction, and explanation, always linking answers to evidence. A language model would never be allowed to modify a passport on its own or assume that a diagnostic hypothesis is a fact.
 
-## 7. Operational Capabilities
+### 7. Operational Capabilities
 
 Field service, scheduling, CRM, and maintenance are not the core of the product. They are operational features connected to the passport.
 
-### Planned Operational Capabilities
+#### Planned Operational Capabilities
 
 - Customer and site management.
 - Technician assignment and scheduling.
@@ -531,7 +536,7 @@ Each operational activity updates or references the corresponding passport conte
 
 ---
 
-# Key Features
+## Key Features
 
 | Feature | Description |
 |---|---|
@@ -557,15 +562,15 @@ Each operational activity updates or references the corresponding passport conte
 | Reporting | Operational and infrastructure intelligence reports |
 | Multi-Tenant Architecture | Isolated organizational environments |
 
-All features listed above represent the product vision. Their implementation status will be documented separately.
+*All features listed above represent the product vision. Their implementation status will be documented separately.*
 
 ---
 
-# Universal Infrastructure Model
+## Universal Infrastructure Model
 
 The same conceptual model represents systems across industries. What changes is their typing, properties, and specific behaviors. What remains is the ability to identify entities, relate them, observe their states, and record their evolution.
 
-## Conceptual Hierarchy
+### Conceptual Hierarchy
 
 ```mermaid
 flowchart TB
@@ -593,7 +598,7 @@ flowchart TB
     PASS --> STA
 ```
 
-## Concept Separation
+### Concept Separation
 
 - **System:** what exists as a physical or technical system.
 - **Installation:** the event or process by which a system was deployed, assembled, configured, or commissioned.
@@ -602,21 +607,21 @@ flowchart TB
 
 This distinction matters because an installation is a lifecycle event, not necessarily the physical entity that continues to exist.
 
-## Domain Extensibility
+### Domain Extensibility
 
 All possible equipment attributes are not placed in fixed columns. Instead, a core of typed, extensible attributes is created, with versioned schemas per domain. A transformer may have electrical properties, while an industrial machine has mechanical properties, without needing to change the platform core for each sector.
 
 ---
 
-# Spatial Visualization
+## Spatial Visualization
 
 Spatial visualization connects passport records with their physical installation environments. The purpose is to help technicians, managers, and owners understand where equipment is located and how it relates to a specific site, building, room, or installation.
 
-## 2D Floor Plan Visualization
+### 2D Floor Plan Visualization
 
 An initial approach may use uploaded floor plans, images, or simplified diagrams.
 
-### Planned Capabilities
+#### Planned Capabilities
 
 - Floor plan uploads.
 - Building and floor organization.
@@ -627,11 +632,11 @@ An initial approach may use uploaded floor plans, images, or simplified diagrams
 - Status indicators.
 - Service location references.
 
-## 3D Visualization
+### 3D Visualization
 
 Future versions may introduce 3D visualization of buildings, rooms, installations, and technical equipment.
 
-### Potential Capabilities
+#### Potential Capabilities
 
 - 3D building visualization.
 - Interactive equipment markers.
@@ -644,23 +649,23 @@ Future versions may introduce 3D visualization of buildings, rooms, installation
 
 The initial direction is to support existing models and visualization formats where practical, rather than building a complete 3D modeling environment from scratch.
 
-## Digital Twin Exploration
+### Digital Twin Exploration
 
 A future direction is to connect spatial representations with operational passport information. This could allow an organization to visualize equipment and associated operational records through a digital representation of its physical environment.
 
 Potential future integrations may introduce sensor telemetry and external system data.
 
-3D visualization and digital twin capabilities are not part of the initial MVP.
+*3D visualization and digital twin capabilities are not part of the initial MVP.*
 
 ---
 
-# Field Operations Connected to the Passport
+## Field Operations Connected to the Passport
 
 Field service, scheduling, and maintenance are operational capabilities connected to passport identity.
 
 Appointments should be associated with customers, locations, work orders, relevant equipment, and the corresponding passport.
 
-## Example Service Appointment
+### Example Service Appointment
 
 ```yaml
 service:
@@ -689,9 +694,9 @@ service:
     - "IP-AST-91C7F4"
 ```
 
-This example illustrates a possible data representation, not an implemented configuration format.
+*This example illustrates a possible data representation, not an implemented configuration format.*
 
-## Operational Workflow
+### Operational Workflow
 
 ```mermaid
 flowchart TD
@@ -708,7 +713,7 @@ flowchart TD
     K --> L[Customer History Updated]
 ```
 
-## Future Operational Capabilities
+#### Future Operational Capabilities
 
 - Automatic appointment reminders.
 - Technician availability management.
@@ -721,7 +726,7 @@ flowchart TD
 
 ---
 
-# Customer Relationship Context
+## Customer Relationship Context
 
 Customer management is integrated with the complete service and passport lifecycle.
 
@@ -739,11 +744,11 @@ For example, when a customer reports an equipment problem, an authorized employe
 10. Record the technical intervention and new evidence.
 11. Update the passport and customer history.
 
-## Customer Portal
+### Customer Portal
 
 A future customer-facing portal may allow customers to access selected information about their own properties and services.
 
-### Potential Capabilities
+#### Potential Capabilities
 
 - Installation passport summaries.
 - Authorized equipment information.
@@ -754,11 +759,11 @@ A future customer-facing portal may allow customers to access selected informati
 - Relevant technical documents.
 - Service request creation.
 
-Customer access is restricted to information explicitly authorized by the corresponding organization.
+*Customer access is restricted to information explicitly authorized by the corresponding organization.*
 
 ---
 
-# System Architecture
+## System Architecture
 
 The proposed architecture follows a **modular monolith** approach.
 
@@ -766,7 +771,7 @@ The application is organized around well-defined business domains while avoiding
 
 The architecture separates presentation, application orchestration, business logic, data access, and external integrations.
 
-## High-Level Architecture
+### High-Level Architecture
 
 ```mermaid
 flowchart TB
@@ -863,7 +868,7 @@ flowchart TB
 
 *This diagram represents the proposed logical architecture. It does not imply that these components have already been implemented.*
 
-## Architectural Layers
+### Architectural Layers
 
 | Layer | Responsibility |
 |---|---|
@@ -876,7 +881,7 @@ flowchart TB
 | **Data Layer** | Persistent data, files, and background processing |
 | **Integration Layer** | External providers and third-party systems |
 
-## Proposed Request Flow
+### Proposed Request Flow
 
 ```mermaid
 sequenceDiagram
@@ -899,11 +904,11 @@ sequenceDiagram
     API-->>U: Response
 ```
 
-Every request involving tenant-owned data must enforce the appropriate organization context and authorization rules.
+*Every request involving tenant-owned data must enforce the appropriate organization context and authorization rules.*
 
 ---
 
-# Architectural Principles
+## Architectural Principles
 
 ### Modular Monolith
 
@@ -939,11 +944,11 @@ Do not start with a microservices cluster, Kafka, a separate graph database, a c
 
 ---
 
-# Data Model Overview
+## Data Model Overview
 
 The conceptual model is built around passport subjects, passports, relationships, evidence, lifecycle events, and state assertions.
 
-## Core Entities
+### Core Entities
 
 | Entity | Responsibility |
 |---|---|
@@ -967,7 +972,7 @@ The conceptual model is built around passport subjects, passports, relationships
 | **ImpactAssessment** | Impact analysis. |
 | **AccessGrant** | Sharing permission. |
 
-## Relationship Diagram
+### Relationship Diagram
 
 ```mermaid
 erDiagram
@@ -1002,7 +1007,7 @@ erDiagram
     ACCESS_GRANT }o--|| ORGANIZATION : granted_to
 ```
 
-## Illustrative Conceptual Schema
+### Illustrative Conceptual Schema
 
 The following is a simplified conceptual schema, not production migrations.
 
@@ -1079,17 +1084,17 @@ CREATE TABLE lifecycle_events (
 );
 ```
 
-This is an illustrative skeleton, not a production-ready schema. Constraints to prevent unauthorized cross-tenant relationships, indexes, version control, event immutability, temporal relationship rules, and concurrency mechanisms must still be added.
+*This is an illustrative skeleton, not a production-ready schema. Constraints to prevent unauthorized cross-tenant relationships, indexes, version control, event immutability, temporal relationship rules, and concurrency mechanisms must still be added.*
 
 ---
 
-# Multi-Tenant Architecture
+## Multi-Tenant Architecture
 
 InstallPass is intended to operate as a multi-tenant SaaS platform.
 
 Each subscribing organization has its own organizational environment, users, customers, installations, equipment, passports, and operational information.
 
-## Tenant Isolation Model
+### Tenant Isolation Model
 
 ```mermaid
 flowchart TB
@@ -1113,9 +1118,9 @@ flowchart TB
     DC --> ISO
 ```
 
-Each tenant must operate within its authorized data boundary.
+*Each tenant must operate within its authorized data boundary.*
 
-## Passport Sharing Between Organizations
+### Passport Sharing Between Organizations
 
 A distinctive requirement: passports may be shared across organizations through explicit access grants, without merging tenant data boundaries.
 
@@ -1133,7 +1138,7 @@ flowchart LR
 
 Data recorded by one organization does not automatically become universal truth. The system must distinguish who declared, who observed, who validated, and who is authorized to change each piece of information.
 
-## Planned Capabilities
+### Planned Capabilities
 
 - Company registration.
 - Organization workspaces.
@@ -1146,9 +1151,10 @@ Data recorded by one organization does not automatically become universal truth.
 - Tenant-specific integrations.
 - Tenant-scoped reporting.
 - Explicit cross-organization passport access grants.
+
 ---
 
-# User Roles and Permissions
+## User Roles and Permissions
 
 Potential organizational roles include:
 
@@ -1166,11 +1172,11 @@ The authorization model should be permission-based rather than relying exclusive
 
 ---
 
-# Technology Strategy
+## Technology Strategy
 
 The final technology stack will be selected according to implementation requirements and verified engineering capabilities.
 
-## Proposed Technology Options
+### Proposed Technology Options
 
 | Layer | Proposed Technologies or Approach |
 |---|---|
@@ -1188,9 +1194,9 @@ The final technology stack will be selected according to implementation requirem
 | Deployment | Cloud infrastructure and container-based deployment |
 | Observability | Structured logs, metrics, and traces |
 
-The exact stack remains subject to technical evaluation.
+*The exact stack remains subject to technical evaluation.*
 
-## What to Avoid Initially
+### What to Avoid Initially
 
 - Microservices cluster.
 - Kafka.
@@ -1201,7 +1207,7 @@ The exact stack remains subject to technical evaluation.
 
 PostgreSQL can represent relationships between entities and support recursive queries initially. Only when query pattern complexity demonstrates a real limitation should a specialized graph database be evaluated.
 
-## Potential K3V Labs Integrations
+### Potential K3V Labs Integrations
 
 | Project | Potential Contribution |
 |---|---|
@@ -1217,13 +1223,13 @@ No component should be treated as production-ready or directly reusable until it
 
 ---
 
-# Security and Data Protection
+## Security and Data Protection
 
 InstallPass handles sensitive business and infrastructure information, including property details, service history, technical documentation, photographs, equipment configurations, and evidence about installed systems.
 
 Security must therefore be considered a fundamental architectural requirement.
 
-## Planned Security Principles
+### Planned Security Principles
 
 - Tenant-aware access control.
 - Role-based permissions.
@@ -1240,7 +1246,7 @@ Security must therefore be considered a fundamental architectural requirement.
 - Secure handling of third-party credentials.
 - Database backups and recovery procedures.
 
-## Tenant Isolation
+### Tenant Isolation
 
 The implementation must account for:
 
@@ -1255,17 +1261,17 @@ The implementation must account for:
 
 Dedicated automated tests are required to verify tenant boundaries.
 
-## Passport Governance
+### Passport Governance
 
 In a shared environment, information recorded by one organization must not automatically become universal truth. The system must distinguish who declared, who observed, who validated, and who is authorized to alter each piece of information.
 
-## Customer-Facing Records
+### Customer-Facing Records
 
 Public QR Code pages and customer portals must expose only approved information.
 
 Sensitive property information, internal notes, technical credentials, private documents, and restricted records must not be publicly accessible.
 
-## Privacy
+### Privacy
 
 The product is designed with applicable data protection requirements in mind, including Brazil's LGPD where relevant and other regulations according to the markets served.
 
@@ -1273,7 +1279,7 @@ Data retention, deletion, access requests, and customer data processing responsi
 
 ---
 
-# External Integrations
+## External Integrations
 
 InstallPass may integrate with external services to extend its operational and evidence capabilities.
 
@@ -1296,9 +1302,7 @@ Integrations are introduced according to actual customer requirements, technical
 
 The platform does not assume that every equipment manufacturer provides an accessible or compatible API.
 
----
-
-## Where Differentiation Must Emerge
+### Where Differentiation Must Emerge
 
 Differentiation must arise from a specific combination of capabilities and their implementation:
 
@@ -1314,13 +1318,13 @@ InstallPass should not initially compete with Bentley, IBM, or industrial digita
 
 ---
 
-# Business Model
+## Business Model
 
 InstallPass is intended to follow a B2B subscription-based SaaS model.
 
 Organizations subscribe to the platform to manage passport identity, evidence, lifecycle, operational activities, and intelligence.
 
-## Potential Subscription Structure
+### Potential Subscription Structure
 
 | Revenue | Model |
 |---|---|
@@ -1332,7 +1336,7 @@ Organizations subscribe to the platform to manage passport identity, evidence, l
 
 A combination of base subscription and usage-based limits may be evaluated.
 
-## Additional Revenue Opportunities
+### Additional Revenue Opportunities
 
 - Initial setup and onboarding.
 - Data migration.
@@ -1342,13 +1346,13 @@ A combination of base subscription and usage-based limits may be evaluated.
 - Enterprise support.
 - Specialized deployment arrangements.
 
-## Pricing Considerations
+### Pricing Considerations
 
 The value may grow with the amount of documented infrastructure and with the complexity of the operation. However, pricing should not be based simply on passport quantity without considering the effective cost of storage, processing, and integration.
 
 ---
 
-# Development Roadmap
+## Development Roadmap
 
 The development roadmap is organized into progressive stages.
 
@@ -1356,7 +1360,7 @@ Features are introduced according to technical readiness, customer validation, a
 
 The passport must be built before intelligence. An AI layer cannot be expected to understand infrastructure without a reliable model to support it.
 
-## Phase 1 — Passport Core
+### Phase 1 — Passport Core
 
 - Identity Registry.
 - System and Asset entities.
@@ -1369,7 +1373,7 @@ The passport must be built before intelligence. An AI layer cannot be expected t
 
 **Result:** An infrastructure can receive its first Installation Passport.
 
-## Phase 2 — Installation Intelligence
+### Phase 2 — Installation Intelligence
 
 - As-Designed representation.
 - As-Installed representation.
@@ -1381,7 +1385,7 @@ The passport must be built before intelligence. An AI layer cannot be expected t
 
 **Result:** An installation can be documented and delivered with a structured digital identity.
 
-## Phase 3 — Temporal Intelligence
+### Phase 3 — Temporal Intelligence
 
 - Event ledger.
 - State assertions.
@@ -1393,7 +1397,7 @@ The passport must be built before intelligence. An AI layer cannot be expected t
 
 **Result:** InstallPass can distinguish infrastructure history from its currently known state.
 
-## Phase 4 — Infrastructure Intelligence
+### Phase 4 — Infrastructure Intelligence
 
 - Dependency analysis.
 - Configuration drift detection.
@@ -1404,7 +1408,7 @@ The passport must be built before intelligence. An AI layer cannot be expected t
 
 **Result:** The platform begins to identify problems and consequences of changes.
 
-## Phase 5 — Universal Connectivity
+### Phase 5 — Universal Connectivity
 
 - API ecosystem.
 - Connectors.
@@ -1415,7 +1419,7 @@ The passport must be built before intelligence. An AI layer cannot be expected t
 
 **Result:** Multiple sources can contribute to the knowledge of the same infrastructure through authorization.
 
-## Phase 6 — Intelligent Infrastructure
+### Phase 6 — Intelligent Infrastructure
 
 - Context-aware AI.
 - Natural language querying.
@@ -1426,17 +1430,17 @@ The passport must be built before intelligence. An AI layer cannot be expected t
 
 **Result:** The passport becomes the foundation of an operational intelligence platform.
 
-The roadmap is a product direction, not a guarantee that every capability will be implemented.
+*The roadmap is a product direction, not a guarantee that every capability will be implemented.*
 
 ---
 
-# MVP Scope
+## MVP Scope
 
 The first version should do one thing exceptionally well: **create and maintain an Installation Passport.**
 
 The purpose is to establish a usable foundation without overengineering the application.
 
-## Core MVP Features
+### Core MVP Features
 
 | Module | MVP Capability |
 |---|---|
@@ -1454,7 +1458,7 @@ The purpose is to establish a usable foundation without overengineering the appl
 | Handover | Authorized access sharing between organizations |
 | Operations | Basic customer, site, scheduling, and work order support |
 
-## Initial Validation Scenario
+### Initial Validation Scenario
 
 A technical service organization should be able to:
 
@@ -1472,7 +1476,7 @@ A technical service organization should be able to:
 
 This flow does not require InstallPass to have advanced AI, automatic device discovery, or 3D visualization. But it already delivers the essence of the product.
 
-## Explicitly Outside the Initial MVP
+### Explicitly Outside the Initial MVP
 
 - Advanced 3D visualization.
 - Digital twin integrations.
@@ -1489,7 +1493,7 @@ These capabilities may be considered after the core passport workflows have been
 
 ---
 
-# Product Intelligence Metrics
+## Product Intelligence Metrics
 
 InstallPass should be evaluated by metrics aligned with its thesis, not only by registered users and completed work orders.
 
@@ -1506,7 +1510,7 @@ These metrics also help avoid a trap: creating a platform with many records but 
 
 ---
 
-# Primary Risks
+## Primary Risks
 
 The new direction is more interesting but also technically harder.
 
@@ -1527,7 +1531,7 @@ This is especially important when InstallPass begins to operate between independ
 
 ---
 
-# Development Principles
+## Development Principles
 
 InstallPass follows a practical engineering approach.
 
@@ -1569,7 +1573,7 @@ The passport must preserve what is declared, what is observed, what is validated
 
 ---
 
-# Project Status
+## Project Status
 
 <p>
   <img src="https://img.shields.io/badge/Concept-Defined-success" alt="Concept Defined"/>
@@ -1607,7 +1611,7 @@ The project status will be updated as implementation and validation progress.
 
 ---
 
-# License
+## License
 
 The project license has not yet been finalized.
 
@@ -1622,3 +1626,4 @@ K3V Labs is an independent software initiative focused on engineering, infrastru
 The initiative explores practical engineering solutions through independent development, research, and experimentation.
 
 **InstallPass — Every installation. One living passport.**
+```
