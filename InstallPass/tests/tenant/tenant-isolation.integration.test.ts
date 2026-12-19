@@ -199,6 +199,7 @@ describe("tenant row-level security and database role", () => {
              has_table_privilege(current_user, 'organization_memberships', 'INSERT') AS can_insert,
              has_table_privilege(current_user, 'organization_memberships', 'UPDATE') AS can_update,
              has_table_privilege(current_user, 'organization_memberships', 'DELETE') AS can_delete,
+             has_database_privilege(current_user, current_database(), 'TEMP') AS can_create_temporary_tables,
              pg_get_userbyid(table_row.relowner) AS table_owner
       FROM pg_roles AS role
       JOIN pg_class AS table_row ON table_row.relname = 'organization_memberships'
@@ -217,10 +218,13 @@ describe("tenant row-level security and database role", () => {
       can_insert: false,
       can_update: false,
       can_delete: false,
+      can_create_temporary_tables: false,
     });
     expect(result.rows[0]?.table_owner).not.toBe("installpass_auth");
     await expect(authDatabasePool().query("SELECT subject_id FROM organization_memberships"))
       .resolves.toMatchObject({ rows: [] });
+    await expect(authDatabasePool().query("CREATE TEMP TABLE auth_role_temp_probe (value text)"))
+      .rejects.toMatchObject({ code: "42501" });
     await expect(authDatabasePool().query("SELECT id FROM passports"))
       .rejects.toMatchObject({ code: "42501" });
     await expect(applicationPool().query("SELECT subject_id FROM organization_memberships"))

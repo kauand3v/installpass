@@ -58,7 +58,7 @@ The local role design separates:
 - `installpass_auth`: authorization role restricted to membership reads.
 - Migration/admin credentials: privileged setup and schema changes only; never for application queries.
 
-Migrations `0001_tenant_isolation.sql`, `0002_organization_memberships.sql`, and `0003_restrict_auth_role.sql` set up tenant policies, memberships, and restricted authorization-role grants. RLS is defense in depth; it does not verify tokens or memberships. `lifecycle_events` has no application `UPDATE` or `DELETE` privilege and has an immutability trigger. Temporal relationships enforce `valid_to IS NULL OR valid_to > valid_from`.
+Migrations `0001_tenant_isolation.sql`, `0002_organization_memberships.sql`, and `0003_restrict_auth_role.sql` set up tenant policies, memberships, and restricted authorization-role grants. Migration `0004_restrict_public_temp.sql` removes the database-wide TEMP grant from PUBLIC; InstallPass must use a dedicated database, and the migration role must be authorized to change its database privileges. RLS is defense in depth; it does not verify tokens or memberships. `lifecycle_events` has no application `UPDATE` or `DELETE` privilege and has an immutability trigger. Temporal relationships enforce `valid_to IS NULL OR valid_to > valid_from`.
 
 The integration tests seed synthetic data using a setup owner, then make isolation assertions through the restricted runtime and authorization roles. This repository's local or CI test results do not validate deployed credentials, grants, policies, or operational configuration. See [tenant isolation and security](docs/security/tenant-isolation.md).
 
@@ -138,7 +138,7 @@ Local validation was run on 2026-12-18 with Node.js v24.13.0, pnpm 11.9.0, and D
 - `pnpm test:tenant`: failed overall for the same PostgreSQL setup error, after the 21 unit tests passed.
 - Docker Engine check: failed because the Docker Desktop Linux-engine named pipe was unavailable. No PostgreSQL isolation assertions ran locally.
 
-The CI workflow is configured to run the PostgreSQL 16 suite on branch pushes and pull requests. Its GitHub Actions result is separate from these local results; do not infer a CI pass from this section.
+The latest completed GitHub Actions run before the TEMP-permission fix, on commit `d89ec2c`, passed install, lint, build, both typechecks, and unit tests. PostgreSQL 16 integration had 15 passing and 6 failing tests because `installpass_auth` inherited TEMP from PUBLIC ([run 50506079620](https://github.com/kauand3v/installpass/actions/runs/50506079620)). This branch adds a dedicated-database migration and regression assertions; its CI result is pending. Do not interpret the earlier run as a pass.
 
 ## Implemented and planned scope
 
