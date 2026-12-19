@@ -1586,7 +1586,7 @@ The passport must preserve what is declared, what is observed, what is validated
 
 The repository now contains a runnable pnpm monorepo, a placeholder web app, a health-only API, and an authentication and tenant-security foundation. No product-data endpoints or user-facing business workflows are implemented. The API has an RFC 9068 access-token verifier, but no identity provider or production token-claim mapping has been selected.
 
-The [implementation README](InstallPass/README.md) documents the modules, configuration names, local setup, validation results, and blockers. The PostgreSQL 16 tenant-isolation suite has not passed in the current local environment because Docker Engine is unavailable. Feature descriptions elsewhere in this document are roadmap direction, not evidence of implementation or production readiness.
+The [implementation README](InstallPass/README.md) documents the modules, configuration names, local setup, validation results, and blockers. Docker Engine is unavailable locally, so the PostgreSQL 16 tenant-isolation suite could not be run in this environment; CI passed all 21 PostgreSQL tests on commit `fe27763` ([run](https://github.com/kauand3v/installpass/actions/runs/50507466958)). This validates the CI service setup, not deployed production isolation. Feature descriptions elsewhere in this document are roadmap direction, not evidence of implementation or production readiness.
 
 | Area | Status |
 |---|---|
@@ -1596,7 +1596,7 @@ The [implementation README](InstallPass/README.md) documents the modules, config
 | Initial Domain Profiles | Under Evaluation |
 | Core Modules | Planned |
 | System Architecture | Proposed |
-| Multi-Tenant Security Foundation | Implemented; PostgreSQL integration validation pending |
+| Multi-Tenant Security Foundation | Implemented; CI PostgreSQL 16 suite passed (21 tests); production isolation unverified |
 | Passport Sharing / Access Grants | Planned |
 | MVP Implementation | Not Yet Available |
 | 2D Visualization | Planned |

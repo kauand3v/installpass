@@ -137,8 +137,9 @@ Local validation was run on 2026-12-18 with Node.js v24.13.0, pnpm 11.9.0, and D
 - `pnpm test:tenant:integration`: failed during setup. All 21 PostgreSQL tests were skipped because Testcontainers could not find a working container runtime.
 - `pnpm test:tenant`: failed overall for the same PostgreSQL setup error, after the 21 unit tests passed.
 - Docker Engine check: failed because the Docker Desktop Linux-engine named pipe was unavailable. No PostgreSQL isolation assertions ran locally.
+- After the security fixes, a fresh install in the isolated consolidation checkout could not be completed locally: the default pnpm store failed to open its SQLite database, and a checkout-local store could not resolve registry.npmjs.org (ENOTFOUND). Lint, build, and test commands were therefore not rerun locally on the final patch.
 
-The latest completed GitHub Actions run, on commit `837fa8f`, passed install, lint, build, both typechecks, unit tests, and 18 of 21 PostgreSQL 16 integration tests. The three failing API tests exposed a test-fixture bug: the role-escalation test closed the authorization pool already held by the test app ([run 50507013358](https://github.com/kauand3v/installpass/actions/runs/50507013358)). The TEMP-permission check now passes; this branch isolates the synthetic privilege test in its own pool. CI for this fix is pending.
+GitHub Actions run 50507466958 on commit `fe27763` passed on 2026-12-19: frozen install, lint, build, API typecheck, test typecheck, `pnpm test` (1 test), tenant unit tests (21 tests), and PostgreSQL 16 tenant integration tests (21 tests) all passed ([CI run](https://github.com/kauand3v/installpass/actions/runs/50507466958)). The integration tests ran against the workflow's PostgreSQL 16 service using restricted runtime and authorization roles. This validates the CI test setup only; deployed credentials, policies, and infrastructure remain unverified.
 
 ## Implemented and planned scope
 
