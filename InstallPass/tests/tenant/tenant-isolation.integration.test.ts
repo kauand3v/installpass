@@ -247,6 +247,14 @@ describe("tenant row-level security and database role", () => {
       .rejects.toThrow("Authorization database role is not restricted");
 
     await ownerPool?.query("GRANT SELECT ON organization_memberships TO installpass_auth");
+    const restoredPrivilege = await ownerPool?.query<{ can_select: boolean }>(
+      "SELECT has_table_privilege('installpass_auth', 'public.organization_memberships', 'SELECT') AS can_select",
+    );
+    expect(restoredPrivilege?.rows[0]?.can_select).toBe(true);
+    const authorizationSession = await authDatabasePool().query<{ role_name: string; can_select: boolean }>(
+      "SELECT current_user AS role_name, has_table_privilege(current_user, 'public.organization_memberships', 'SELECT') AS can_select",
+    );
+    expect(authorizationSession.rows[0]).toEqual({ role_name: 'installpass_auth', can_select: true });
     await expect(repository.findMembership({ subjectId: SUBJECT_A, organizationId: ORGANIZATION_A }))
       .resolves.toMatchObject({ role: "admin", status: "active" });
   });
