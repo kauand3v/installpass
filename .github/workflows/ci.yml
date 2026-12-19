@@ -28,7 +28,13 @@ jobs:
     env:
       INSTALLPASS_TENANT_TEST_DATABASE_URL: postgresql://installpass_owner:installpass-owner-test-password@127.0.0.1:5432/installpass_test
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout SHA-256 repository ref
+        working-directory: .
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "$GITHUB_REF"
+          git checkout --detach FETCH_HEAD
       - uses: pnpm/action-setup@v4
         with:
           version: 11.9.0
