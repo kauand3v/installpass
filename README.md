@@ -3,7 +3,7 @@
 ### Universal Installation Passport & Infrastructure Intelligence Platform
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Status-Concept%20%2F%20Planning-orange?style=for-the-badge" alt="Project Status"/>
+  <img src="https://img.shields.io/badge/Status-Early%20Development%20%2F%20Security%20Foundation-orange?style=for-the-badge" alt="Project Status"/>
   <img src="https://img.shields.io/badge/Product-B2B%20SaaS-blue?style=for-the-badge" alt="Product Type"/>
   <img src="https://img.shields.io/badge/Architecture-Modular%20Monolith-6366f1?style=for-the-badge" alt="Proposed Architecture"/>
   <img src="https://img.shields.io/badge/Multi--Tenant-Planned-8b5cf6?style=for-the-badge" alt="Multi-Tenant"/>
@@ -1582,13 +1582,11 @@ The passport must preserve what is declared, what is observed, what is validated
   <img src="https://img.shields.io/badge/Production-Not%20Available-lightgrey" alt="Production Not Available"/>
 </p>
 
-**Current Status: Concept / Planning**
+**Current Status: Early Development / Security Foundation**
 
-InstallPass is currently being defined as a universal installation passport and infrastructure intelligence SaaS platform.
+The repository now contains a runnable pnpm monorepo, a placeholder web app, a health-only API, and an authentication and tenant-security foundation. No product-data endpoints or user-facing business workflows are implemented. The API has an RFC 9068 access-token verifier, but no identity provider or production token-claim mapping has been selected.
 
-The product direction, target environments, passport model, architectural concepts, and initial development scope have been outlined.
-
-The features described in this document represent the proposed product vision and must not be interpreted as completed or production-ready functionality.
+The [implementation README](InstallPass/README.md) documents the modules, configuration names, local setup, validation results, and blockers. Docker Engine is unavailable locally, so the PostgreSQL 16 tenant-isolation suite could not be run in this environment; CI passed all 21 PostgreSQL tests on commit `fe27763` ([run](https://github.com/kauand3v/installpass/actions/runs/50507466958)). This validates the CI service setup, not deployed production isolation. Feature descriptions elsewhere in this document are roadmap direction, not evidence of implementation or production readiness.
 
 | Area | Status |
 |---|---|
@@ -1598,7 +1596,7 @@ The features described in this document represent the proposed product vision an
 | Initial Domain Profiles | Under Evaluation |
 | Core Modules | Planned |
 | System Architecture | Proposed |
-| Multi-Tenant Implementation | Not Yet Verified |
+| Multi-Tenant Security Foundation | Implemented; CI PostgreSQL 16 suite passed (21 tests); production isolation unverified |
 | Passport Sharing / Access Grants | Planned |
 | MVP Implementation | Not Yet Available |
 | 2D Visualization | Planned |

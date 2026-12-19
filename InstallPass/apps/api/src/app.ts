@@ -1,17 +1,20 @@
 import Fastify from "fastify";
-import cors from "@fastify/cors";
-import { env } from "./core/config/env.js";
-import { healthRoutes } from "./modules/health/health.routes.js";
+import { authenticationFromEnvironment } from "./core/auth/environment.js";
+import { closeDatabasePool } from "./core/database/pool.js";
+import {
+  registerTenantContext,
+  type AuthenticationDependencies,
+} from "./core/tenancy/tenant-context.js";
 
-export async function buildApp() {
-  const app = Fastify({ logger: true });
+export interface BuildAppOptions {
+  readonly authentication?: AuthenticationDependencies;
+}
 
-  await app.register(cors, {
-    origin: env.WEB_ORIGIN,
-  });
-
-  await app.register(healthRoutes);
-
-  // TODO: Register business modules after their authorization boundaries exist.
+export function buildApp(options: BuildAppOptions = {}) {
+  const app = Fastify();
+  const authentication = options.authentication ?? authenticationFromEnvironment();
+  registerTenantContext(app, authentication);
+  app.get("/health", async () => ({ status: "ok" }));
+  app.addHook("onClose", async () => closeDatabasePool());
   return app;
 }
