@@ -138,7 +138,7 @@ Local validation was run on 2026-12-18 with Node.js v24.13.0, pnpm 11.9.0, and D
 - `pnpm test:tenant`: failed overall for the same PostgreSQL setup error, after the 21 unit tests passed.
 - Docker Engine check: failed because the Docker Desktop Linux-engine named pipe was unavailable. No PostgreSQL isolation assertions ran locally.
 
-The latest completed GitHub Actions run before the TEMP-permission fix, on commit `d89ec2c`, passed install, lint, build, both typechecks, and unit tests. PostgreSQL 16 integration had 15 passing and 6 failing tests because `installpass_auth` inherited TEMP from PUBLIC ([run 50506079620](https://github.com/kauand3v/installpass/actions/runs/50506079620)). This branch adds a dedicated-database migration and regression assertions; its CI result is pending. Do not interpret the earlier run as a pass.
+The latest completed GitHub Actions run, on commit `837fa8f`, passed install, lint, build, both typechecks, unit tests, and 18 of 21 PostgreSQL 16 integration tests. The three failing API tests exposed a test-fixture bug: the role-escalation test closed the authorization pool already held by the test app ([run 50507013358](https://github.com/kauand3v/installpass/actions/runs/50507013358)). The TEMP-permission check now passes; this branch isolates the synthetic privilege test in its own pool. CI for this fix is pending.
 
 ## Implemented and planned scope
 

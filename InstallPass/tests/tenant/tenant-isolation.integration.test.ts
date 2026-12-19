@@ -270,15 +270,14 @@ describe("tenant row-level security and database role", () => {
     await owner.query("GRANT UPDATE ON assets TO installpass_auth_write_test");
     await owner.query("ALTER ROLE installpass_auth INHERIT");
     await owner.query("GRANT installpass_auth_write_test TO installpass_auth");
-    await authorizationPool?.end();
-    authorizationPool = createDatabasePool(connectionString("installpass_auth", AUTH_ROLE_PASSWORD), { max: 1 });
+    const alteredAuthorizationPool = createDatabasePool(connectionString("installpass_auth", AUTH_ROLE_PASSWORD), { max: 1 });
 
     try {
-      const effectivePrivilege = await authDatabasePool().query<{ can_update_assets: boolean }>(
+      const effectivePrivilege = await alteredAuthorizationPool.query<{ can_update_assets: boolean }>(
         "SELECT has_table_privilege(current_user, 'public.assets', 'UPDATE') AS can_update_assets",
       );
       expect(effectivePrivilege.rows[0]?.can_update_assets).toBe(true);
-      const repository = createOrganizationMembershipRepository(authDatabasePool());
+      const repository = createOrganizationMembershipRepository(alteredAuthorizationPool);
       await expect(repository.findMembership({ subjectId: SUBJECT_A, organizationId: ORGANIZATION_A }))
         .rejects.toThrow("Authorization database role is not restricted");
     } finally {
@@ -286,8 +285,7 @@ describe("tenant row-level security and database role", () => {
       await owner.query("REVOKE UPDATE ON assets FROM installpass_auth_write_test");
       await owner.query("ALTER ROLE installpass_auth NOINHERIT");
       await owner.query("DROP ROLE installpass_auth_write_test");
-      await authorizationPool?.end();
-      authorizationPool = createDatabasePool(connectionString("installpass_auth", AUTH_ROLE_PASSWORD), { max: 1 });
+      await alteredAuthorizationPool.end();
     }
   });
 
