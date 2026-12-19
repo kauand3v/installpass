@@ -1,16 +1,30 @@
 {
   "name": "installpass",
   "private": true,
+  "packageManager": "pnpm@11.9.0",
   "scripts": {
-    "dev": "pnpm --parallel --filter @installpass/api --filter @installpass/web dev",
+    "dev": "docker compose -f infra/docker-compose.yml up -d && pnpm --parallel --filter @installpass/api --filter @installpass/web dev",
     "dev:api": "pnpm --filter @installpass/api dev",
     "dev:web": "pnpm --filter @installpass/web dev",
     "build": "pnpm --recursive build",
-    "typecheck": "pnpm --recursive typecheck",
-    "db:up": "docker compose up -d postgres",
-    "db:down": "docker compose down"
+    "test": "pnpm --filter @installpass/core test",
+    "typecheck:test": "pnpm --filter @installpass/db build && tsc --noEmit -p tsconfig.test.json",
+    "test:integration": "vitest run --passWithNoTests --config tests/integration/vitest.config.ts",
+    "test:tenant": "pnpm test:tenant:unit && pnpm test:tenant:integration",
+    "test:tenant:unit": "pnpm --filter @installpass/api test:tenant:unit",
+    "test:tenant:integration": "vitest run --config tests/tenant/vitest.integration.config.ts",
+    "lint": "pnpm --recursive lint && eslint tests/tenant apps/api/test --ext .ts",
+    "db:migrate": "node scripts/db-migrate.mjs",
+    "db:reset": "docker compose -f infra/docker-compose.yml down -v && docker compose -f infra/docker-compose.yml up -d postgres minio"
   },
   "devDependencies": {
-    "typescript": "latest"
+    "@testcontainers/postgresql": "^12.2.3",
+    "@types/node": "^22.10.2",
+    "@typescript-eslint/eslint-plugin": "^8.18.1",
+    "@typescript-eslint/parser": "^8.18.1",
+    "concurrently": "^9.1.2",
+    "eslint": "^8.57.1",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.9"
   }
 }

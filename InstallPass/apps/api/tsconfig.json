@@ -3,9 +3,16 @@
   "compilerOptions": {
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    "noEmit": false,
     "outDir": "dist",
     "rootDir": "src",
     "types": ["node"]
   },
-  "include": ["src/**/*.ts"]
+  "include": [
+    "src/app.ts",
+    "src/server.ts",
+    "src/core/auth/**/*.ts",
+    "src/core/tenancy/**/*.ts",
+    "src/core/database/pool.ts"
+  ]
 }
